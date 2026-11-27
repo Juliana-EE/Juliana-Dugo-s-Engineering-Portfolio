@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Juliana Dugo — Electrical Engineering at UW–Madison ('26) | Circuit Design, Embedded Systems, PCB Design, Motor Control, Validation & Reliability Diagnostics." />
+  <title>Juliana Dugo | Electrical Engineering Portfolio</title>
+
+  <!-- Google Fonts: Inter (UI/Body) & JetBrains Mono (Technical Specs/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Zero build step for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =========================================================================
+       THEME & DESIGN TOKENS (CUSTOMIZE COLORS, FONTS, SPACING & PCB LAYER HERE)
+       Edit the CSS variables below to adjust the entire portfolio's appearance.
+       Dark Mode (Modern PCB Solder Mask) is enabled by default.
+       ========================================================================= -->
+  <style>
+    :root {
+      /* --- Typography --- */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* --- Layout & Radii --- */
+      --section-spacing: 5.25rem;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+
+      /* --- Dark Mode Palette (Default: PCB Solder Mask + Emerald + ENIG Gold) --- */
+      --bg-primary: #08100d;                    /* Deep forest-charcoal solder mask */
+      --bg-surface: #0f1a15;                    /* Cards & modal panels */
+      --bg-elevated: #15241d;                   /* Chips, spec boxes, hover fills */
+      --bg-nav: rgba(8, 16, 13, 0.86);
+
+      --accent-primary: #22c55e;                /* Vibrant emerald/circuit green */
+      --accent-emerald: #10b981;
+      --accent-hover: #34d399;                  /* Bright trace highlight */
+      --accent-glow: rgba(34, 197, 94, 0.14);   /* Soft badge & focus glow */
+      --accent-border: rgba(52, 211, 153, 0.34);
+      --accent-text: #34d399;
+
+      --gold-accent: #d4a843;                   /* ENIG Gold via/pad & featured highlight */
+      --gold-soft: rgba(212, 168, 67, 0.14);
+      --gold-border: rgba(212, 168, 67, 0.40);
+
+      --text-primary: #edf7f1;                  /* Crisp off-white */
+      --text-secondary: #c4d9ce;                /* Legible body copy */
+      --text-muted: #9ab3a6;                    /* Metadata & technical labels */
+
+      --border-color: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(52, 211, 153, 0.30);
+
+      /* --- PCB Traces & Vias Background Layer --- */
+      --pcb-trace: rgba(34, 197, 94, 0.18);
+      --pcb-trace-bus: rgba(16, 185, 129, 0.24);
+      --pcb-via-ring: rgba(52, 211, 153, 0.32);
+      --pcb-via-gold: rgba(212, 168, 67, 0.42);
+      --pcb-pad: rgba(52, 211, 153, 0.14);
+      --pcb-silk: rgba(237, 247, 241, 0.08);
+      --pcb-drill: #08100d;
+      --pcb-opacity: 0.92;
+      --pcb-vignette-center: rgba(8, 16, 13, 0.56);
+      --pcb-vignette-edge: rgba(8, 16, 13, 0.08);
+
+      /* --- Shadows --- */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px -6px rgba(0, 0, 0, 0.55), 0 0 22px -6px rgba(34, 197, 94, 0.14);
+      --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    /* --- Light Mode Palette (Clean Technical Datasheet / Emerald) --- */
+    [data-theme="light"] {
+      --bg-primary: #f5faf7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eaf4ee;
+      --bg-nav: rgba(245, 250, 247, 0.90);
+
+      --accent-primary: #059669;
+      --accent-emerald: #047857;
+      --accent-hover: #047857;
+      --accent-glow: rgba(5, 150, 105, 0.10);
+      --accent-border: rgba(5, 150, 105, 0.32);
+      --accent-text: #047857;
+
+      --gold-accent: #b4841e;
+      --gold-soft: rgba(180, 132, 30, 0.12);
+      --gold-border: rgba(180, 132, 30, 0.38);
+
+      --text-primary: #0d1f17;
+      --text-secondary: #284236;
+      --text-muted: #436152;
+
+      --border-color: rgba(5, 150, 105, 0.18);
+      --border-strong: rgba(5, 150, 105, 0.34);
+
+      /* --- Light Mode PCB Traces & Vias --- */
+      --pcb-trace: rgba(5, 150, 105, 0.14);
+      --pcb-trace-bus: rgba(4, 120, 87, 0.20);
+      --pcb-via-ring: rgba(5, 150, 105, 0.28);
+      --pcb-via-gold: rgba(180, 132, 30, 0.36);
+      --pcb-pad: rgba(5, 150, 105, 0.12);
+      --pcb-silk: rgba(13, 31, 23, 0.08);
+      --pcb-drill: #f5faf7;
+      --pcb-opacity: 0.85;
+      --pcb-vignette-center: rgba(245, 250, 247, 0.62);
+      --pcb-vignette-edge: rgba(245, 250, 247, 0.12);
+
+      --shadow-sm: 0 2px 6px rgba(13, 31, 23, 0.05);
+      --shadow-md: 0 12px 28px -6px rgba(13, 31, 23, 0.10), 0 0 16px -6px rgba(5, 150, 105, 0.12);
+      --shadow-lg: 0 24px 56px -12px rgba(13, 31, 23, 0.22);
+    }
+
+    /* --- Base Styles --- */
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-mono-tech { font-family: var(--font-mono); }
+
+    /* Accessible Green Focus States */
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* --- Fixed Full-Viewport PCB Traces & Vias Background Layer --- */
+    #pcb-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--pcb-opacity);
+      transition: opacity 0.3s ease;
+    }
+
+    #pcb-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 82% 72% at 50% 38%,
+        var(--pcb-vignette-center) 0%,
+        var(--pcb-vignette-edge) 100%
+      );
+    }
+
+    /* Keep all interactive content cleanly above the PCB background */
+    .site-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Themed Surfaces & UI Primitives --- */
+    .theme-nav {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
+    }
+
+    .theme-card-interactive:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .theme-text-primary { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+    .theme-accent-text { color: var(--accent-text); }
+    .theme-gold-text { color: var(--gold-accent); }
+    .theme-border { border-color: var(--border-color); }
+
+    .theme-badge-green {
+      background-color: var(--accent-glow);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      border-radius: 9999px;
+    }
+
+    .theme-badge-gold {
+      background-color: var(--gold-soft);
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-border);
+      border-radius: 9999px;
+    }
+
+    .theme-chip {
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      color: #06120c;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+    [data-theme="light"] .theme-btn-primary {
+      color: #ffffff;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -4px rgba(34, 197, 94, 0.35);
+    }
+
+    .theme-btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+    }
+    .theme-btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-text);
+      background-color: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+
+    .filter-tab {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: all 0.18s ease;
+    }
+    .filter-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .filter-tab.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #06120c;
+      font-weight: 600;
+    }
+    [data-theme="light"] .filter-tab.active {
+      color: #ffffff;
+    }
+
+    .section-pad {
+      padding-top: var(--section-spacing);
+      padding-bottom: var(--section-spacing);
+    }
+
+    /* PCB-Trace Timeline */
+    .timeline-trace {
+      background: linear-gradient(to bottom, var(--accent-primary), var(--border-strong));
+    }
+    .timeline-via {
+      background-color: var(--bg-primary);
+      border: 3px solid var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--bg-primary), 0 0 10px rgba(34, 197, 94, 0.35);
+    }
+    .timeline-via-gold {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px var(--bg-primary), 0 0 10px rgba(212, 168, 67, 0.35);
+    }
+
+    /* Modal Backdrop & Panel */
+    .modal-backdrop {
+      background-color: rgba(4, 10, 7, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Signal Chain Node Styling */
+    .signal-node {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Scrollbar Styling */
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    /* Subtle Scroll-Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Line clamp utility for clean 2-line card summaries */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-emerald-500/25">
+  <!-- =========================================================================
+       DEDICATED PCB TRACES & VIAS BACKGROUND LAYER (NON-INTERACTIVE)
+       Crisp tiled inline SVG featuring 45-degree routed traces, differential
+       pairs, power buses, ENIG gold & emerald plated vias, IC footprints,
+       SMD pads, and silkscreen fiducials.
+       ========================================================================= -->
+  <div id="pcb-bg" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="pcb-tile" width="320" height="320" patternUnits="userSpaceOnUse">
+          <!-- Subtle Silkscreen Reference Grid & Fiducials -->
+          <path d="M0 160 H320 M160 0 V320" stroke="var(--pcb-silk)" stroke-width="0.6" stroke-dasharray="3 6" />
+          <g stroke="var(--pcb-silk)" stroke-width="0.8" fill="none">
+            <circle cx="24" cy="24" r="5" />
+            <path d="M24 16 V32 M16 24 H32" />
+            <circle cx="296" cy="296" r="4" />
+            <path d="M296 289 V303 M289 296 H303" />
+          </g>
+
+          <!-- Thick Power Bus Traces (45-degree chamfered corners) -->
+          <g fill="none" stroke="var(--pcb-trace-bus)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 56 H52 L84 88 H152 L176 64 H260 L284 40 H320" />
+            <path d="M0 264 H44 L76 232 H124 L156 264 H228 L260 232 H320" />
+          </g>
+
+          <!-- Differential Pair & Multi-Trace Signal Bus Fan-Out -->
+          <g fill="none" stroke="var(--pcb-trace)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Differential pair running diagonally -->
+            <path d="M0 118 H38 L94 174 H178 L214 138 H282 L320 176" />
+            <path d="M0 126 H34 L90 182 H182 L218 146 H278 L320 184" />
+            <!-- Vertical bus with 45-deg fanout -->
+            <path d="M112 0 V48 L136 72 V136 L112 160 V218 L132 238 V320" />
+            <path d="M122 0 V44 L146 68 V140 L122 164 V214 L142 234 V320" />
+            <!-- Secondary signal traces -->
+            <path d="M232 0 V32 L208 56 V96 L236 124 H276" />
+            <path d="M56 320 V284 L80 260 V212 L48 180 H16" />
+            <path d="M268 320 V276 L292 252 V196 L264 168" />
+            <path d="M188 188 L212 212 H248 L272 188" />
+          </g>
+
+          <!-- IC Footprint Outline (QFN / SOIC Package + SMD Pads) -->
+          <g transform="translate(154, 154)">
+            <rect x="-18" y="-18" width="36" height="36" rx="3" fill="none" stroke="var(--pcb-silk)" stroke-width="1" stroke-dasharray="3 2" />
+            <circle cx="-11" cy="-11" r="1.8" fill="var(--pcb-via-gold)" />
+            <!-- SMD Pads on 4 sides -->
+            <g fill="var(--pcb-pad)">
+              <rect x="-12" y="-23" width="4" height="6" rx="1" />
+              <rect x="-2"  y="-23" width="4" height="6" rx="1" />
+              <rect x="8"   y="-23" width="4" height="6" rx="1" />
+              <rect x="-12" y="17"  width="4" height="6" rx="1" />
+              <rect x="-2"  y="17"  width="4" height="6" rx="1" />
+              <rect x="8"   y="17"  width="4" height="6" rx="1" />
+              <rect x="-23" y="-12" width="6" height="4" rx="1" />
+              <rect x="-23" y="-2"  width="6" height="4" rx="1" />
+              <rect x="-23" y="8"   width="6" height="4" rx="1" />
+              <rect x="17"  y="-12" width="6" height="4" rx="1" />
+              <rect x="17"  y="-2"  width="6" height="4" rx="1" />
+              <rect x="17"  y="8"   width="6" height="4" rx="1" />
+            </g>
+          </g>
+
+          <!-- SMD Passive Resistor/Capacitor Pads -->
+          <g fill="var(--pcb-pad)" stroke="var(--pcb-trace)" stroke-width="0.6">
+            <rect x="44" y="49" width="7" height="14" rx="1.5" />
+            <rect x="57" y="49" width="7" height="14" rx="1.5" />
+            <rect x="244" y="256" width="12" height="6" rx="1.5" />
+            <rect x="244" y="266" width="12" height="6" rx="1.5" />
+          </g>
+
+          <!-- Plated Through-Hole Vias (Emerald Annular Rings + Drill Holes) -->
+          <g>
+            <circle cx="84" cy="88" r="5" fill="var(--pcb-via-ring)" />
+            <circle cx="84" cy="88" r="2.2" fill="var(--pcb-drill)" />
+
+            <circle cx="176" cy="64" r="4.5" fill="var(--pcb-via-ring)" />
+            <circle cx="176" cy="64" r="2" fill="var(--pcb-drill)" />
+
+            <circle cx="76" cy="232" r="5" fill="var(--pcb-via-ring)" />
+            <circle cx="76" cy="232" r="2.2" fill="var(--pcb-drill)" />
+
+            <circle cx="264" cy="168" r="4.2" fill="var(--pcb-via-ring)" />
+            <circle cx="264" cy="168" r="1.8" fill="var(--pcb-drill)" />
+
+            <circle cx="16" cy="180" r="4" fill="var(--pcb-via-ring)" />
+            <circle cx="16" cy="180" r="1.7" fill="var(--pcb-drill)" />
+          </g>
+
+          <!-- ENIG Gold Plated Vias & Test Points (Subtle Metallic Accents) -->
+          <g>
+            <circle cx="260" cy="232" r="5.5" fill="var(--pcb-via-gold)" />
+            <circle cx="260" cy="232" r="2.4" fill="var(--pcb-drill)" />
+
+            <circle cx="276" cy="124" r="4.8" fill="var(--pcb-via-gold)" />
+            <circle cx="276" cy="124" r="2.1" fill="var(--pcb-drill)" />
+
+            <circle cx="136" cy="72" r="4.2" fill="var(--pcb-via-gold)" />
+            <circle cx="136" cy="72" r="1.8" fill="var(--pcb-drill)" />
+
+            <circle cx="156" cy="264" r="4.8" fill="var(--pcb-via-gold)" />
+            <circle cx="156" cy="264" r="2" fill="var(--pcb-drill)" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#pcb-tile)" />
+    </svg>
+  </div>
+
+  <!-- =========================================================================
+       MAIN SITE SHELL (ABOVE PCB BACKGROUND)
+       ========================================================================= -->
+  <div class="site-shell">
+    <!-- Sticky Navigation Bar -->
+    <header class="theme-nav sticky top-0 z-40 w-full">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand Logo with PCB Via/Node Icon -->
+          <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+            <span class="w-9 h-9 rounded-lg flex items-center justify-center theme-elevated border theme-border group-hover:border-emerald-400/60 transition-colors">
+              <svg class="w-5 h-5 theme-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-4h4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 16h4l3-4h4" />
+                <circle cx="17" cy="8" r="2.2" stroke="var(--gold-accent)" fill="var(--bg-primary)" />
+                <circle cx="7" cy="16" r="2.2" fill="var(--bg-primary)" />
+              </svg>
+            </span>
+            <span class="font-mono-tech font-semibold text-sm sm:text-base tracking-wider theme-text-primary">
+              JULIANA DUGO
+            </span>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <nav class="hidden md:flex items-center gap-1" id="desktop-nav-links" aria-label="Primary Navigation">
+            <!-- Populated from PORTFOLIO_DATA -->
+          </nav>
+
+          <!-- Right Actions: Resume PDF, Theme Toggle, Mobile Hamburger -->
+          <div class="flex items-center gap-2">
+            <a id="nav-resume-btn" href="Resume_Dugo_2026.pdf" target="_blank" rel="noopener noreferrer"
+               class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono-tech font-medium theme-btn-secondary">
+              <span>Resume PDF</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+
+            <button id="theme-toggle" type="button" aria-label="Toggle dark or light theme"
+                    class="p-2.5 rounded-lg theme-btn-secondary flex items-center justify-center cursor-pointer">
+              <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+              </svg>
+              <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+              </svg>
+            </button>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                    class="md:hidden p-2.5 rounded-lg theme-btn-secondary flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t theme-border px-4 pt-3 pb-4 space-y-1">
+        <!-- Populated from PORTFOLIO_DATA -->
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =====================================================================
+           HERO SECTION
+           ===================================================================== -->
+      <section class="border-b theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="max-w-4xl space-y-7">
+            <!-- Status Pill with Pulsing Green LED -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 text-xs font-mono-tech font-medium theme-badge-green" id="hero-status">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span id="hero-status-text">Electrical Engineering • UW–Madison '26</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight theme-text-primary" id="hero-name">
+                Juliana Dugo
+              </h1>
+              <p class="font-mono-tech text-sm sm:text-base lg:text-lg theme-accent-text leading-relaxed" id="hero-subheadline">
+                <!-- Populated dynamically -->
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg theme-text-secondary leading-relaxed max-w-3xl" id="hero-summary">
+              <!-- Populated dynamically -->
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1" id="hero-ctas">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Quick Technical Stats Bar -->
+          <div class="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="hero-stats">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PROJECTS SECTION (FILTERABLE GRID + RICH CASE STUDY MODALS)
+           ===================================================================== -->
+      <section id="projects" class="section-pad border-b theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-6 mb-10 reveal">
+            <div class="space-y-2">
+              <p class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">01 // Hardware &amp; Systems Portfolio</p>
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight theme-text-primary">Engineering Projects &amp; Case Studies</h2>
+              <p class="theme-text-secondary max-w-2xl">
+                Filter by discipline or select any project to open its full engineering case study—including signal chains, design tradeoffs, bench validation data, and technical deliverables.
+              </p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="project-filters" role="tablist" aria-label="Filter projects by category">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Projects Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           EXPERIENCE TIMELINE SECTION
+           ===================================================================== -->
+      <section id="experience" class="section-pad border-b theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="space-y-2 mb-12 reveal">
+            <p class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">02 // Industry, Research &amp; Teaching</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight theme-text-primary">Experience Timeline</h2>
+            <p class="theme-text-secondary max-w-2xl">
+              Three engineering rotations at GE HealthCare, vacuum thermal test research at UW–Madison, and undergraduate engineering instruction.
+            </p>
+          </div>
+
+          <div class="relative pl-7 sm:pl-10 space-y-6" id="experience-timeline">
+            <!-- Vertical PCB Trace Line -->
+            <div class="timeline-trace absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-0.5 rounded-full" aria-hidden="true"></div>
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TECHNICAL SKILLS SECTION (6 ENGINEERING PILLARS)
+           ===================================================================== -->
+      <section id="skills" class="section-pad border-b theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="space-y-2 mb-10 reveal">
+            <p class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">03 // Technical Capabilities</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight theme-text-primary">Technical Skills &amp; Lab Tooling</h2>
+            <p class="theme-text-secondary max-w-2xl">
+              End-to-end hardware, firmware, validation, and electromechanical workflows from schematic capture through bench characterization.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           EDUCATION, LEADERSHIP & INTERESTS SECTION
+           ===================================================================== -->
+      <section id="background" class="section-pad border-b theme-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="space-y-2 mb-10 reveal">
+            <p class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">04 // Academic &amp; Community</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight theme-text-primary">Education, Leadership &amp; Interests</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="background-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           CONNECT SECTION
+           ===================================================================== -->
+      <section id="connect" class="section-pad">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+          <div class="theme-card p-8 sm:p-12 space-y-6 relative overflow-hidden">
+            <p class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">05 // Connect</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight theme-text-primary">Get in Touch</h2>
+            <p class="text-base sm:text-lg theme-text-secondary max-w-2xl mx-auto leading-relaxed" id="connect-copy">
+              <!-- Populated with exact requested text -->
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2" id="connect-links">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t theme-border py-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-tech theme-text-muted">
+        <p id="footer-copy">© 2026 Juliana Dugo • Electrical Engineering Portfolio</p>
+        <p>GitHub Pages Ready • Single-File HTML/CSS/JS</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       ENGINEERING CASE STUDY MODAL
+       ========================================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 modal-backdrop"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Sticky Header -->
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b theme-border shrink-0">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2" id="modal-badges">
+            <!-- Status + Category Badges -->
+          </div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl lg:text-3xl font-bold theme-text-primary leading-tight">
+            Project Title
+          </h3>
+          <p id="modal-context" class="font-mono-tech text-xs sm:text-sm theme-text-muted"></p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close case study"
+                class="p-2.5 rounded-lg theme-btn-secondary shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Case Study Content -->
+      <div id="modal-scroll-body" class="p-5 sm:p-7 overflow-y-auto custom-scroll space-y-8">
+        <!-- Populated dynamically on project click -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Emerald Toast Notification (Replaces alert() for Copy Email) -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-mono-tech font-medium theme-card shadow-lg border-emerald-500/40">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- =========================================================================
+       PORTFOLIO DATA & APPLICATION ENGINE
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * PORTFOLIO_DATA — SINGLE SOURCE OF TRUTH FOR YOUR ENTIRE PORTFOLIO
+     * =========================================================================
+     *
+     * HOW TO DEPLOY & CUSTOMIZE ON GITHUB PAGES:
+     * 1. Upload this file as `index.html` to the root of your GitHub repository
+     *    (e.g., `username.github.io` or any repo with GitHub Pages enabled).
+     * 2. Place `Resume_Dugo_2026.pdf` in the same root folder next to `index.html`.
+     * 3. Update `contact.github` below with your GitHub profile URL.
+     * 4. To replace any vector schematic/scope preview with your real photos,
+     *    KiCad renders, or oscilloscope captures:
+     *    - Create an `images/` folder in your repository root.
+     *    - Upload your image (e.g., `images/xray-schematic.png`).
+     *    - Set `src: "images/xray-schematic.png"` on that deliverable or cover.
+     *    - Whenever `src` is empty (`""`), a crisp emerald+gold engineering SVG
+     *      diagram renders automatically.
+     * =========================================================================
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Juliana Dugo",
+        statusText: "Electrical Engineering • UW–Madison '26",
+        subheadline:
+          "Circuit Design • Embedded Systems • PCB Design • Motor Control • Validation • Reliability Diagnostics",
+        summary:
+          "Hardware, firmware, and electromechanical engineer focused on sensing, diagnostics, analog circuit design, motorized positioning, reliability improvement, and system validation—taking projects from functional requirements through component selection, schematic/PCB layout, prototyping, firmware integration, and bench validation.",
+        resumeUrl: "Resume_Dugo_2026.pdf",
+        stats: [
+          { value: "3.88 / 4.0", label: "UW–Madison EE GPA" },
+          { value: "3 Terms", label: "GE HealthCare Experience" },
+          { value: "6+ Systems", label: "Hardware & PCB Builds" },
+          { value: "GE Certified", label: "Soldering & ESD Safety" }
+        ]
+      },
+
+      navigation: [
+        { label: "Projects", href: "#projects" },
+        { label: "Experience", href: "#experience" },
+        { label: "Skills", href: "#skills" },
+        { label: "Background", href: "#background" },
+        { label: "Connect", href: "#connect" }
+      ],
+
+      projectCategories: [
+        "All",
+        "Hardware & PCB",
+        "Analog / Mixed-Signal",
+        "Embedded & Controls",
+        "Diagnostics & Validation",
+        "Biomedical & Mechanical"
+      ],
+
+      // =======================================================================
+      // ALL 9 ENGINEERING PROJECTS & CASE STUDIES
+      // =======================================================================
+      projects: [
+        {
+          id: "xray-detection-feedback",
+          title: "X-Ray Detection Feedback System",
+          context: "Summer 2026 • GE HealthCare (Salt Lake City, UT)",
+          featured: true,
+          statusBadge: "Featured",
+          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Embedded & Controls", "Diagnostics & Validation"],
+          shortSummary:
+            "Proof-of-concept X-ray detector PCB and STM32 firmware converting radiation exposure into redundant binary detection and calibrated intensity feedback.",
+          tags: ["Cadence Allegro", "STM32 NUCLEO-F401RE", "BPW34 + TIA", "Comparator", "UART Calibration"],
+          cover: { src: "", svgType: "xray", label: "X-Ray Detector AFE & STM32" },
+          goal:
+            "Develop a proof-of-concept X-ray detection system capable of detecting radiation exposure and estimating relative intensity from a high-level functional requirement.",
+          signalChain:
+            "X-rays → Scintillator → BPW34 Photodiode → TIA → STM32 ADC / Comparator → Detection + Estimated Intensity",
+          problemStatement:
+            "Surgical imaging systems command X-ray generation via high voltage (kVp) and tube current (mA), but direct processor-level confirmation that X-rays were actually generated is valuable for reliability monitoring and diagnostics. The goal was to build a detector board that confirms X-ray presence and estimates relative intensity for system-level feedback.",
+          responsibilities: [
+            "Evaluated direct sensor approaches versus scintillator-based optical X-ray detection.",
+            "Selected core components: scintillator, BPW34 photodiode, OPA320 transimpedance amplifier (TIA), OPA333 reference, LM393 comparator, feedback network, and STM32 interface.",
+            "Captured schematic in Cadence Allegro and prototyped the analog front end through breadboard and perfboard enclosure iterations.",
+            "Developed STM32CubeIDE firmware on a NUCLEO-F401RE for ADC sampling, baseline calibration, threshold detection, software hysteresis, and UART PuTTY logging to Excel.",
+            "Implemented redundant detection paths combining a fast hardware comparator with software ADC hysteresis.",
+            "Collected multi-condition validation data across kVp/mA settings against a reference dose meter and built a kVp-corrected intensity calibration."
+          ],
+          architecture:
+            "X-rays strike the scintillator to produce visible light, which the BPW34 photodiode converts into a micro-current. The OPA320 TIA converts that current into an ADC-readable voltage. The STM32 computes diff = baseline − ADC_filtered for intensity estimation and software hysteresis, while the LM393 hardware comparator provides a parallel fast binary trigger.",
+          tradeoffs: [
+            "Higher TIA feedback resistance improved sensitivity but increased noise, drift, instability, and saturation risk; feedback capacitance was tuned for stability.",
+            "Hardware comparator detection performed best when signal margin stayed cleanly above the noise floor.",
+            "Software hysteresis (requiring multiple consecutive samples above trigger or below release thresholds) eliminated false triggers on weaker or noisier exposures.",
+            "Because the photodiode measures scintillator light rather than photon energy directly, absolute dose calibration depended on kVp and required an entered kVp correction factor."
+          ],
+          deliverables: [
+            { src: "", svgType: "xray", title: "Cadence Allegro X-Ray Detector Schematic", caption: "OPA333 reference, OPA320 TIA, BPW34 photodiode, LM393 comparator, and power filtering." },
+            { src: "", svgType: "pcb", title: "Perfboard Prototype in Enclosure", caption: "Hand-soldered perfboard analog front end mounted inside a shielded test enclosure." },
+            { src: "", svgType: "mcu", title: "NUCLEO-F401RE STM32 Data Acquisition", caption: "STM32CubeIDE sampling, baseline calibration, dual-path detection, and UART streaming." },
+            { src: "", svgType: "flow", title: "5-Stage Firmware Flow & PuTTY UART Log", caption: "Calibration → ADC Sample → Diff → Comparator/Hysteresis → UART Excel log (100 kVp / 8.0 mA)." }
+          ],
+          results: [
+            "Successfully detected X-ray events using both hardware comparator thresholding and ADC-based software hysteresis.",
+            "Demonstrated strong correlation between ADC diff = baseline − ADC and X-ray exposure intensity.",
+            "Validated a calibrated test at 100 kVp / 8 mA where the external reference meter measured 38.74 µGy and the firmware estimated ~39.0 µGy.",
+            "Characterized the single-ADC limitation: separating beam intensity from beam energy requires entered kVp data or a second detector channel."
+          ],
+          takeaway:
+            "Converted an invisible X-ray event into measurable, logged electrical feedback that can be interpreted for surgical imaging diagnostics and reliability monitoring."
+        },
+        {
+          id: "neurosine-brain-stimulator",
+          title: "Portable Neural Brain Stimulator (NeuroSine)",
+          context: "Fall 2026 • UW–Madison ECE 455 Capstone",
+          featured: true,
+          statusBadge: "Featured • In Progress",
+          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Biomedical & Mechanical"],
+          shortSummary:
+            "Wearable temporal interference deep brain stimulation platform with 4 isolated ±5 mA AC Improved Howland Current Pumps and modular KiCad PCBs.",
+          tags: ["KiCad", "LTSpice", "OPA445 Howland Pump", "Isolated Power", "ESP32-S3 & RP2040", "$700 BOM"],
+          cover: { src: "", svgType: "howland", label: "OPA445 Howland Pump & 4-Ch PCB" },
+          goal:
+            "Build a portable, wearable temporal interference deep brain stimulation (DBS) device generating isolated sinusoidal current channels (±5 mA AC up to 30 kHz, 0.1 mA/sec ramp) on modular motherboard-daughterboard KiCad PCBs.",
+          ongoingNote:
+            "Note: This capstone project is currently in progress. Prototype Howland current pump testing is verified, and full motherboard-daughterboard integration testing and final documentation are actively underway.",
+          signalChain:
+            "ESP32-S3 Motherboard → Isolated I2C (ISO1640B) → 4× RP2040 DDS Daughter Cards → AD5662 DAC → OPA445 Improved Howland Pump → 24V Zener / Optocoupler Safety Monitor",
+          problemStatement:
+            "Traditional deep brain stimulation requires invasive surgery or bulky laboratory equipment. NeuroSine creates a portable, wearable system that outputs isolated AC sinusoidal currents (up to 30 kHz) for noninvasive temporal interference in deep brain regions, strictly bounded to ±5 mA per port with a 0.1 mA/sec modulation ramp for patient safety and comfort.",
+          responsibilities: [
+            "Redesigned the analog current source to an Improved Howland Current Pump topology using high-voltage OPA445 op-amps to drive variable tissue loads.",
+            "Simulated transient response in LTSpice to eliminate harmonic distortion and evaluate voltage clipping across load impedances up to 6 kΩ.",
+            "Upgraded board interconnects from fragile 1 mm pitch headers to rugged 2 mm Samtec board-to-board connectors and a Würth Elektronik WR-DC power jack.",
+            "Corrected legacy design bugs including inverted isolated DC/DC converter footprints on the daughter cards.",
+            "Created KiCad schematics and multi-board PCB layouts for the Motherboard and 4 isolated Daughter Cards with separated GLOBAL_GND and local GND planes.",
+            "Managed the $700 project BOM, cross-referencing out-of-stock parts (e.g., replacing ISO1641BDR with drop-in bidirectional ISO1640BQDRQ1)."
+          ],
+          architecture:
+            "An ESP32-S3 motherboard provides wireless control, battery monitoring, and OLED interface, communicating over isolated I2C to four horizontal daughter cards (32 mm spacing, mounted top and bottom for a compact wearable footprint). Each daughter card uses an RP2040 for Direct Digital Synthesis (DDS), an AD5662 16-bit DAC, isolated ±40V rails, and an OPA445 Improved Howland Pump.",
+          tradeoffs: [
+            "Sine Wave Distortion: Traced legacy peak rounding in LTSpice to a resistor in the buffer op-amp feedback path; setting it to 0 Ω restored a pure sinusoid.",
+            "Clipping vs. Clinical Safety: Legacy ±30V rails (±28V swing) clipped near 5.6 kΩ, turning the current source into an unsafe voltage source. Recommended ±40V rails with a 5 kΩ impedance cutoff.",
+            "Hardware Fault Protection: Added a common-cathode 24V Zener pair (24.7V bidirectional clamp) driving an optocoupler that pulls I_Sense low to shut down the channel before skin heating or clipping occurs.",
+            "Channel Isolation: Separated GLOBAL_GND from each daughter card's local GND to prevent inter-channel current leakage that would disrupt temporal interference."
+          ],
+          deliverables: [
+            { src: "", svgType: "howland", title: "LTSpice Clipping & Fault Simulations", caption: "±30V vs ±40V rail sweep across 2–6 kΩ loads plus 24V Zener + 4N25 optocoupler I_Sense trigger." },
+            { src: "", svgType: "pcb", title: "KiCad Motherboard & Daughter Card Layouts", caption: "Motherboard (32 mm channel spacing) and Daughter Card v1/v2 with split GLOBAL_GND / local GND." },
+            { src: "", svgType: "scope", title: "Keysight Scope Verification (5 mA AC)", caption: "Prototype Howland PCB delivering clean 2.0783 kHz, 11.9 Vpp sinusoid (5 mA across test load)." },
+            { src: "", svgType: "bom", title: "Fabricated Hardware & $700 BOM Tracker", caption: "Assembled ESP32-S3 motherboard, RP2040 daughter card, and drop-in ISO1640B sourcing sheet." }
+          ],
+          results: [
+            "Verified the Improved Howland Current Pump on a dedicated prototype PCB delivering a constant 5 mA sinusoidal current across varied load resistors.",
+            "Fabricated and populated the ESP32-S3 motherboard and isolated RP2040 daughter card PCBs for active system integration.",
+            "Maintained project schedule within the $700 budget through proactive BOM management and IC cross-referencing."
+          ],
+          takeaway:
+            "Demonstrates advanced analog simulation, critical medical-device safety circuit design, and end-to-end modular multi-board KiCad PCB engineering."
+        },
+        {
+          id: "golem-diagnostic-board",
+          title: "Golem Diagnostic Board",
+          context: "Summer 2026 • GE HealthCare (Salt Lake City, UT)",
+          featured: false,
+          statusBadge: "NDA • Summary",
+          categories: ["Hardware & PCB", "Diagnostics & Validation"],
+          shortSummary:
+            "Custom PCB test interface for the Golem automated surgical X-ray reliability test platform with status LEDs and serial pass/fail diagnostics.",
+          tags: ["Diagnostic PCB", "Automated Test", "Status LEDs", "Serial Comms", "Failure-Path Isolation"],
+          cover: { src: "", svgType: "diag", label: "Golem Automated Diagnostic Interface" },
+          goal:
+            "Develop a custom diagnostic PCB for the Golem automated reliability test platform to isolate failure points quickly during surgical X-ray verification testing.",
+          signalChain:
+            "Golem Test Sequence → Diagnostic Board Monitors Outputs → Expected vs Actual Response → Status LEDs & Serial Pass/Fail Path Indication",
+          problemStatement:
+            "The Golem reliability test board automates complex verification sequences, but when a sequence fails, pinpointing the faulty circuit path can be slow and ambiguous. This board monitors key signals and surfaces actionable pass/fail diagnostics.",
+          responsibilities: [
+            "Analyzed Golem verification test sequences to determine high-value signals and circuit paths to monitor.",
+            "Defined diagnostic requirements for unambiguous failure-path isolation.",
+            "Selected sensing and indication components, incorporating status LEDs and serial communication output.",
+            "Completed schematic capture, prototype assembly, and bench validation across automated test runs.",
+            "Designed clear user-facing diagnostic outputs to accelerate troubleshooting for technicians and reliability engineers."
+          ],
+          architecture:
+            "The diagnostic interface taps selected Golem verification nodes non-invasively, compares observed behavior against expected sequence responses, and drives intuitive pass/fail status LEDs alongside serial diagnostic reporting.",
+          tradeoffs: [
+            "Selected targeted monitoring points that maximized root-cause visibility without overcomplicating board complexity or cost.",
+            "Engineered high-impedance / non-invasive interfacing so the diagnostic board never perturbed normal Golem test execution.",
+            "Prioritized clear, immediate visual and serial diagnostics for repeated reliability workflows."
+          ],
+          confidentialNote:
+            "Technical schematics, pinouts, and internal test logs for the Golem Diagnostic Board are confidential to GE HealthCare and are omitted per NDA. System architecture, methodology, and outcomes are summarized above.",
+          deliverables: [
+            { src: "", svgType: "diag", title: "Non-Invasive Diagnostic Architecture", caption: "Conceptual pass/fail monitoring block diagram (internal schematics withheld per GE HealthCare NDA)." }
+          ],
+          results: [
+            "Delivered a working diagnostic interface that analyzes Golem test outcomes and pinpoints malfunctioning circuit paths.",
+            "Reduced troubleshooting ambiguity and accelerated root-cause isolation during repeated automated verification runs.",
+            "Established a scalable diagnostic foundation for reliability and service teams."
+          ],
+          takeaway:
+            "Practical diagnostic hardware that turns opaque automated test failures into clear, actionable root-cause visibility."
+        },
+        {
+          id: "vsid-motorized-cross-section",
+          title: "VSID & Motorized Cross-Section Positioning",
+          context: "Summer 2025 • GE HealthCare (Salt Lake City, UT)",
+          featured: false,
+          statusBadge: "Electromechanical",
+          categories: ["Embedded & Controls", "Hardware & PCB", "Diagnostics & Validation"],
+          shortSummary:
+            "Proof-of-concept motorized Variable SID and cross-arm positioning reusing ESA Core Board H-bridge hardware, STM32 PWM, and Creo 3D-printed adapters.",
+          tags: ["STM32 PWM", "H-Bridge Rework", "DC Brushed Motors", "Quadrature Encoder", "Creo 3D CAD"],
+          cover: { src: "", svgType: "motor", label: "H-Bridge PWM & Encoder Validation" },
+          goal:
+            "Develop a proof-of-concept motorized positioning system for Variable Source-to-Image Distance (VSID) and cross-arm movement while reusing existing ESA Core Board hardware.",
+          signalChain:
+            "Momentary Tactile Buttons → SW MCU Digital Inputs → Timer 4 PWM on Core Board H-Bridge → DC Brushed Motor → Quadrature Encoder Feedback",
+          problemStatement:
+            "Fixed detector positioning and manual cross-arm adjustments limit surgical imaging versatility and repeatability. Motorizing both axes while reusing existing ESA Core Board H-bridge hardware reduces cost and paves the way for future preset recall.",
+          responsibilities: [
+            "Evaluated candidate single-phase DC brushed motors against torque, speed, 48V rail, and mechanical envelope constraints (selected MMP S22-346K-48V for VSID and Maxon DCX22S GB KL 48V for cross-section PoC).",
+            "Planned and executed ESA Core Board PCB rework to reuse the onboard H-bridge and route Timer 4 PWM outputs.",
+            "Mapped SW MCU pins, momentary tactile button inputs, quadrature encoder inputs, brake wiring, and board ID signals.",
+            "Validated H-bridge PWM output (17.66 kHz at TP16) and encoder square-wave outputs (26.40 kHz, 3.36V) on an oscilloscope.",
+            "Modeled and 3D-printed a custom motor mounting adapter in Creo and documented fit, clearance, and brake integration requirements."
+          ],
+          architecture:
+            "Reused the ESA Core Board's existing H-bridge rather than designing a separate driver. Timer 4 PWM outputs from the SW MCU drive the H-bridge top-side control nodes based on tactile switch inputs, while quadrature encoder pulses feed back through the Digital In Standard path. A brake circuit holds the back-drivable VSID lead screw when idle.",
+          metricsTable: {
+            title: "Motor Selection Summary",
+            headers: ["System", "Selected Motor", "Actual Torque", "Actual Speed", "Requirement Outcome"],
+            rows: [
+              ["VSID", "MMP S22-346K-48V", "424 mNm", "3,142 RPM", "Met torque, speed & size requirements"],
+              ["Cross-Section", "Maxon DCX22S GB KL 48V", "14 mNm", "12,700 RPM", "Met speed/size goals; acceptable for PoC testing"]
+            ]
+          },
+          tradeoffs: [
+            "Prioritized compact size over torque for the cross-section PoC while identifying future cost savings by right-sizing VSID to a 24V motor.",
+            "Reusing the Core Board H-bridge minimized BOM cost at the expense of careful wire-mod planning and pin reallocation.",
+            "Discovered encoder signals worked cleanly on Digital In Standard but not Digital In Safe due to current-limiting/hysteresis behavior.",
+            "Added a brake control path for the back-drivable lead screw and 3D-printed an adapter + extended legs to resolve prototype clearance."
+          ],
+          deliverables: [
+            { src: "", svgType: "motor", title: "Encoder Square-Wave Scope Capture", caption: "Validated 26.40 kHz, 3.36V quadrature encoder pulses on oscilloscope." },
+            { src: "", svgType: "scope", title: "H-Bridge PWM Capture at TP16", caption: "Verified 17.66 kHz, 3.36V Timer 4 PWM drive signal at Core Board test point." },
+            { src: "", svgType: "cad", title: "Creo 3D Motor Adapter & Prototype Mount", caption: "Custom 3D-printed adapter coupling the MMP S22-346K-48V motor to the VSID assembly." }
+          ],
+          results: [
+            "Demonstrated a viable low-cost architecture to motorize VSID and cross-arm positioning on existing ESA Core Board hardware.",
+            "Validated clean 17.66 kHz H-bridge PWM and 26.40 kHz encoder square-wave outputs via oscilloscope.",
+            "Achieved smooth motorized cross-arm motion in one direction and documented mechanical/firmware root-cause paths for the opposite direction."
+          ],
+          futureImprovements: [
+            "Right-size VSID to a lower-cost 24V motor (evaluating single-phase vs. three-phase options).",
+            "Implement closed-loop encoder feedback for preset positioning and repeatable position recall.",
+            "Refine mechanical packaging to eliminate temporary prototype leg extensions.",
+            "Resolve the single-direction cross-arm limitation through mechanical and firmware debugging."
+          ],
+          takeaway:
+            "Cross-functional electromechanical ownership spanning motor selection, PCB rework, STM32 PWM firmware, encoder validation, and Creo 3D-printed integration."
+        },
+        {
+          id: "common-base-amplifier-pcb",
+          title: "Common Base Amplifier PCB",
+          context: "Spring 2026 • UW–Madison ECE 342",
+          featured: false,
+          statusBadge: "Analog PCB",
+          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Diagnostics & Validation"],
+          shortSummary:
+            "End-to-end MMBT3904 common base BJT amplifier PCB (6V supply) validated against small-signal theory with DMM, oscilloscope, and ADALM2000/Scopy Bode plots.",
+          tags: ["KiCad (0 DRC)", "MMBT3904 BJT", "SMT Soldering", "ADALM2000 / Scopy", "Bode Analysis"],
+          cover: { src: "", svgType: "bode", label: "Common Base BJT & Scopy Bode Plot" },
+          goal:
+            "Design, lay out, assemble, and validate a non-inverting common base BJT amplifier PCB (MMBT3904, 6V supply) comparing theoretical small-signal models against bench and Bode plot measurements.",
+          signalChain:
+            "AC Input (Vs, 62.2 Ω source) → C1 Emitter Coupling → MMBT3904 Common Base Stage (Base AC-Grounded) → C2 Collector Coupling → 10 kΩ Load",
+          problemStatement:
+            "Investigate the common base topology's DC Q-point stability, non-inverting voltage gain, wide bandwidth (reduced Miller effect), and practical engineering limitations introduced by low input impedance, generator source loading, and SMT capacitor footprints.",
+          responsibilities: [
+            "Calculated DC bias network (6V supply, ~1 mA target collector current) and small-signal parameters (gain, Zin, Zout, and coupling/bypass cutoff frequencies).",
+            "Captured schematic and laid out 2-layer PCB in KiCad with 0 DRC violations, headers, test points, and a power indicator LED.",
+            "Hand-soldered all surface-mount components and verified DC bias points with a DMM.",
+            "Measured AC gain, linearity, and full frequency response using an oscilloscope and ADALM2000/Scopy network analyzer."
+          ],
+          architecture:
+            "The MMBT3904 base is AC-grounded through bypass capacitor CB, input AC is coupled into the emitter through C1, and non-inverting amplified output is taken from the collector through C2 into a 10 kΩ load. Bias resistors center VCE near half of the 6V rail for maximum linear swing.",
+          metricsTable: {
+            title: "Key Calculations & Bench Measurements",
+            headers: ["Metric", "Result", "Engineering Relevance"],
+            rows: [
+              ["Supply (VCC)", "6.0 V", "Sets DC operating range & output swing"],
+              ["Measured DC Bias", "VB = 1.25 V, VE = 0.593 V, VC = 4.08 V", "Confirmed forward active operating region"],
+              ["Collector Current (IC)", "≈ 0.868 mA", "Close to 1 mA target with real VBE (0.657 V)"],
+              ["Active Region Check", "VCE ≈ 3.49 V", "Centered for linear swing without saturation"],
+              ["Corrected Midband Gain", "≈ 19.2 V/V predicted", "Accounts for real IC & 62.2 Ω source divider"],
+              ["Measured Midband Gain", "21.4 V/V (1 kHz), 22.2 V/V (5 kHz)", "Within ~12–15% of corrected theory"],
+              ["Known Limitation", "C1 footprint limited to 10 µF", "Raised low-frequency cutoff vs. original target"]
+            ]
+          },
+          tradeoffs: [
+            "Gain vs. Source Loading: Low common-base input impedance formed a significant divider with the 62.2 Ω generator source impedance, explaining the delta from ideal unloaded gain.",
+            "Footprint vs. Cutoff: The chosen 0805/SMT footprint for C1 constrained capacitance to 10 µF, raising the low-frequency -3 dB corner.",
+            "High-Frequency Rolloff: Although common base mitigates Miller effect, real PCB trace, pad, and probe capacitances still defined upper bandwidth rolloff."
+          ],
+          deliverables: [
+            { src: "", svgType: "schematic", title: "Hand Calculations & KiCad Schematic", caption: "DC bias network, small-signal model, and KiCad schematic with test points." },
+            { src: "", svgType: "pcb", title: "KiCad 2D Layout (0 DRC) & Assembled SMT PCB", caption: "Compact 2-layer green solder-mask board with power LED and test loops." },
+            { src: "", svgType: "bode", title: "ADALM2000 / Scopy Bode & Linearity Plots", caption: "10 Hz–25 MHz magnitude/phase sweep plus 1 kHz & 5 kHz linearity verification." }
+          ],
+          results: [
+            "Confirmed forward-active operation (VBE = 0.657 V, VCE = 3.49 V, IC = 0.868 mA) and clean non-inverting gain.",
+            "Measured midband gain of 21.4 V/V (1 kHz) and 22.2 V/V (5 kHz), agreeing within ~12–15% of corrected theory (19.2 V/V).",
+            "Identified clear rev-2 upgrades: larger C1 footprint for lower cutoff and spaced test points for easier multi-probe sweeps."
+          ],
+          takeaway:
+            "Complete solo PCB ownership from hand-derived small-signal theory and 0-DRC KiCad layout to SMT soldering, Scopy Bode validation, and theory-to-hardware correlation."
+        },
+        {
+          id: "analog-theremin-system",
+          title: "Analog Theremin System",
+          context: "Spring 2026 • UW–Madison ECE Lab",
+          featured: false,
+          statusBadge: "RF & Audio",
+          categories: ["Analog / Mixed-Signal", "Hardware & PCB", "Diagnostics & Validation"],
+          shortSummary:
+            "Contactless multi-board analog theremin combining LC tank oscillators, LM13700 mixers/VCA, LM2907 F2V, harmonic shaping, and Class-D PWM audio.",
+          tags: ["LC Oscillators", "LM13700 OTA", "LM2907 F2V", "TAS5441 Class-D", "SMT Rework"],
+          cover: { src: "", svgType: "theremin", label: "Multi-Board Analog Theremin Chain" },
+          goal:
+            "Build, verify, debug, and validate a contactless multi-board analog theremin converting hand proximity into responsive musical pitch and volume output.",
+          signalChain:
+            "Fixed & Variable LC Tank Oscillators → NPN / LM13700 Mixers → 2nd-Order LPF → Pitch Waveform Shaper & LM2907 F2V Volume Path → LM13700 VCA → TAS5441 PWM Class-D Amp",
+          problemStatement:
+            "Translate minute hand-to-antenna capacitance changes into musical pitch and amplitude control using purely analog RF/audio boards, low-noise ±7.5V linear regulation, and efficient Class-D output amplification.",
+          responsibilities: [
+            "Verified, tested, and performed design calculations for LC tank oscillator topologies, LM317 ±7.5V regulator setpoints, filter cutoffs, LM2907 F2V conversion, and LM13700 OTA/VCA stages.",
+            "Assembled and reworked surface-mount PCBs across power, pitch, volume, motherboard, and audio amplifier modules.",
+            "Debugged subsystem faults (flipped parts, incorrect values, noise coupling) using oscilloscopes, DMMs, and bench supplies.",
+            "Validated time-domain waveforms and frequency-domain response through full-system integration."
+          ],
+          architecture:
+            "Paired fixed and variable LC tank oscillators generate RF signals whose difference frequencies encode hand distance. The pitch path mixes, low-pass filters, and shapes the tone (sin-to-rect + asymmetry harmonic generator), while the volume path converts frequency shifts into a DC control voltage via an LM2907 to modulate an LM13700 VCA driving a TAS5441 PWM Class-D amplifier.",
+          tradeoffs: [
+            "Power Noise vs. Efficiency: Used LM317 linear regulators for quiet ±7.5V analog rails, paired with a TAS5441 PWM Class-D output stage for speaker efficiency.",
+            "Filtering vs. Responsiveness: Tuned volume F2V low-pass filtering to balance smooth DC control voltage against fast hand-gesture response.",
+            "Waveform Purity vs. Musicality: Intentionally added harmonic asymmetry in the pitch processor for richer timbre than a pure sine wave."
+          ],
+          deliverables: [
+            { src: "", svgType: "theremin", title: "System & Pitch Processor Block Diagrams", caption: "End-to-end pitch and amplitude heterodyne architecture." },
+            { src: "", svgType: "schematic", title: "Variable Pitch Osc, LM2907 F2V & LM13700 VCA", caption: "Key analog RF/audio schematics verified on the bench." },
+            { src: "", svgType: "pcb", title: "Final Multi-Board Assembled Theremin", caption: "Integrated copper pitch antenna, aluminum volume plate, and 5 SMT boards." }
+          ],
+          results: [
+            "Successfully integrated all five analog modules into a fully playable contactless instrument.",
+            "Verified smooth pitch tracking from antenna capacitance shifts and responsive volume attenuation from the amplitude plate.",
+            "Strengthened hands-on analog debugging, SMT rework, and multi-board noise management skills."
+          ],
+          takeaway:
+            "Demonstrates end-to-end analog RF/audio engineering: subsystem calculations, SMT assembly, methodical bench debugging, and multi-board integration."
+        },
+        {
+          id: "bone-graft-bioreactor",
+          title: "Bone Graft Bioreactor",
+          context: "Spring 2024 • UW–Madison BME Design",
+          featured: false,
+          statusBadge: "Biomedical",
+          categories: ["Biomedical & Mechanical", "Embedded & Controls"],
+          shortSummary:
+            "Closed-loop Arduino Uno bioreactor regulating temperature and homeostasis for lab-made bone grafts, paired with SolidWorks fixtures and MTS/MATLAB testing.",
+          tags: ["Arduino Uno (C++)", "Closed-Loop Control", "SolidWorks 3D Print", "MTS & MATLAB"],
+          cover: { src: "", svgType: "biomed", label: "Arduino Bioreactor & MTS Analysis" },
+          goal:
+            "Design a controlled bioreactor environment to maintain temperature and homeostasis for laboratory-grown bone grafts and quantify their mechanical properties.",
+          signalChain:
+            "Temperature / Environment Sensing → Arduino Uno (C++) Control Loop → Thermal Regulation & Display → 3D-Printed Graft Fixture → MTS & MATLAB Mechanical Analysis",
+          problemStatement:
+            "Lab-grown bone grafts require consistent temperature and physiological homeostasis during maturation, along with repeatable sample mounting for mechanical strength evaluation.",
+          responsibilities: [
+            "Programmed an Arduino Uno microcontroller in C++ to display and regulate bioreactor temperature and homeostasis.",
+            "Modeled and 3D-printed a specialized bone-graft sample holder in SolidWorks.",
+            "Tested graft specimens on an MTS mechanical testing machine and analyzed stress-strain properties in MATLAB."
+          ],
+          architecture:
+            "An Arduino Uno reads environmental sensors and regulates heating elements to hold target homeostasis, displaying live status while specimens sit inside a custom SolidWorks 3D-printed fixture.",
+          tradeoffs: [
+            "Balanced fixture geometry for biocompatible fluid circulation and easy transfer to the MTS testing rig.",
+            "Tuned control thresholds to prevent temperature overshoot around sensitive biological samples."
+          ],
+          deliverables: [
+            { src: "", svgType: "biomed", title: "Bioreactor Control & SolidWorks Fixture", caption: "Arduino C++ thermal controller and custom 3D-printed graft holder." }
+          ],
+          results: [
+            "Maintained steady temperature and homeostasis for lab-grown bone graft specimens.",
+            "Quantified mechanical properties via MTS machine testing and automated MATLAB data analysis."
+          ],
+          takeaway:
+            "Combines embedded closed-loop control, custom CAD fabrication, and quantitative MATLAB biomechanical validation."
+        },
+        {
+          id: "wheelchair-footrest",
+          title: "Discrete Wheelchair Footrest",
+          context: "Fall 2023 • UW–Madison BME Design",
+          featured: false,
+          statusBadge: "Mechanical",
+          categories: ["Biomedical & Mechanical"],
+          shortSummary:
+            "Low-cost machined aluminum wheelchair footrest with an ergonomic 90° hinge engineered for independent manipulation by a paraplegic patient.",
+          tags: ["Aluminum Fabrication", "90° Hinge Mechanism", "Machine Shop", "Human Factors"],
+          cover: { src: "", svgType: "mech", label: "90° Hinged Aluminum Footrest" },
+          goal:
+            "Design and fabricate a lightweight, low-cost aluminum footrest with a 90° hinge for intuitive, independent manipulation by a paraplegic patient.",
+          signalChain:
+            "Patient Ergonomic Requirements → 90° Hinge Mechanical Design → Stock Aluminum Machining → Functional Load & Usability Testing",
+          problemStatement:
+            "Standard wheelchair footrests can be bulky, difficult to reposition independently, or expensive. The client needed a discrete, durable footrest that folds cleanly via a 90° hinge.",
+          responsibilities: [
+            "Designed and tested an aluminum footrest assembly incorporating a smooth 90° hinge for easy patient manipulation.",
+            "Operated machine shop equipment to fabricate the footrest directly from raw aluminum stock to minimize material costs."
+          ],
+          architecture:
+            "A compact stock-aluminum plate and bracket assembly pivoting on a 90° mechanical hinge, engineered for strength, low profile, and accessible one-handed operation.",
+          tradeoffs: [
+            "Balanced structural rigidity against low weight and minimal raw material cost.",
+            "Refined hinge stop geometry for repeatable 90° positioning without pinch hazards."
+          ],
+          deliverables: [
+            { src: "", svgType: "mech", title: "Machined 90° Hinge Footrest Assembly", caption: "Fabricated aluminum prototype tested for load capacity and patient ergonomics." }
+          ],
+          results: [
+            "Delivered a functional, low-cost machined aluminum footrest meeting client usability and strength goals.",
+            "Minimized fabrication expense by machining directly from basic stock materials."
+          ],
+          takeaway:
+            "Demonstrates human-centered mechanical design and hands-on machine shop fabrication under strict cost constraints."
+        },
+        {
+          id: "bird-perch-tracker",
+          title: "Automated Bird Perch Tracker",
+          context: "Fall 2022 • UW–Madison Intro Engineering",
+          featured: false,
+          statusBadge: "Embedded",
+          categories: ["Embedded & Controls", "Biomedical & Mechanical"],
+          shortSummary:
+            "3D-printed wildlife monitoring perch using RFID, PIT tags, and Arduino (C++) to automate bird activity logging for a research client.",
+          tags: ["Arduino (C++)", "RFID / PIT Tags", "3D Printing", "Client Delivery"],
+          cover: { src: "", svgType: "rfid", label: "RFID / PIT-Tag Wildlife Perch" },
+          goal:
+            "Construct an automated 3D-printed bird perch that logs tagged wildlife visits via RFID and PIT tags, eliminating hours of manual observation.",
+          signalChain:
+            "PIT-Tagged Bird Lands → Embedded RFID Antenna → Arduino (C++) Event Parser → Automated Activity Timestamp Log",
+          problemStatement:
+            "Manually observing and documenting bird perch activity consumed hours of client research time and introduced human recording errors.",
+          responsibilities: [
+            "Built a custom 3D-printed perch integrating RFID sensing, PIT tag reading, and Arduino (C++) logging firmware.",
+            "Served as lead team communicator with the client to align requirements, demos, and final handoff."
+          ],
+          architecture:
+            "An RFID reader coil embedded inside a 3D-printed perch detects PIT-tagged birds on arrival and passes tag IDs to an Arduino running C++ logging firmware.",
+          tradeoffs: [
+            "Positioned the RFID coil within the 3D-printed perch geometry to maximize read range while protecting electronics from outdoor wear.",
+            "Designed firmware debouncing to avoid duplicate logs during extended perch visits."
+          ],
+          deliverables: [
+            { src: "", svgType: "rfid", title: "3D-Printed RFID Perch & Arduino Logger", caption: "Integrated PIT-tag reader perch delivered to the research client." }
+          ],
+          results: [
+            "Reliably detected and logged PIT-tagged bird visits automatically.",
+            "Saved the client hours of manual field documentation through clean client-focused engineering delivery."
+          ],
+          takeaway:
+            "Highlights early embedded sensing integration, 3D-printed packaging, and clear client communication."
+        }
+      ],
+
+      // =======================================================================
+      // EXPERIENCE TIMELINE (5 ROLES FROM Resume_Dugo_2026.pdf)
+      // =======================================================================
+      experience: [
+        {
+          role: "Electrical Engineering Intern",
+          organization: "GE HealthCare",
+          location: "Salt Lake City, UT",
+          period: "May 2026 – Aug 2026",
+          highlight: true,
+          bullets: [
+            "Designed and developed an X-ray detection PCB from concept to working prototype (Cadence Allegro schematic, component selection, perfboard validation) and STM32CubeIDE firmware (comparator binary sensing + ADC intensity estimation).",
+            "Engineered a custom PCB test interface for automated surgical X-ray imaging test systems with status LEDs and serial communication for targeted troubleshooting.",
+            "Utilized SQCS to evaluate and validate replacement components for obsolete parts, maintaining quality compliance and system reliability.",
+            "Investigated an X-ray system battery charging failure using oscilloscopes, DMMs, interconnect/cable diagrams, and engineering notebooks, isolating the root cause to a faulty cable."
+          ],
+          tags: ["Cadence Allegro", "STM32CubeIDE", "X-Ray Detection", "SQCS", "Root-Cause Diagnostics"]
+        },
+        {
+          role: "Undergraduate Research Assistant",
+          organization: "Energy Transport & Conversion Lab (PI: Prof. Eric Tervo), UW–Madison",
+          organizationUrl: "https://etclab.engr.wisc.edu/",
+          location: "Madison, WI",
+          period: "Jan 2026 – May 2026",
+          highlight: false,
+          bullets: [
+            "Integrated mechanical and electrical subsystems for a vacuum-compatible thermal test facility, including vacuum-rated frame assembly and high-temp resin 3D-printed probe holders for XYZ micro-positioners on TPV cells.",
+            "Designed 32-pin MIL-grade (MS3476L18-32S) connector pin mapping for stepper drives, RTD sensor leads, and SSM1D26BD normally-closed relay brake logic; rewired Gecko drive power with an E-stop and directed a Python GUI for motion control, brake toggling, and travel limits."
+          ],
+          tags: ["32-Pin MIL-Grade", "Stepper Drives", "Relay Brake & E-Stop", "Python GUI", "TPV Vacuum Test"]
+        },
+        {
+          role: "Electrical Engineering Intern",
+          organization: "GE HealthCare",
+          location: "Salt Lake City, UT",
+          period: "May 2025 – Aug 2025",
+          highlight: false,
+          bullets: [
+            "Executed PCB rework and STM32 PWM firmware for DC brushed motor control via momentary tactile switches for automated cross-arm Variable SID positioning; selected DC motor and 3D-printed Creo fixture.",
+            "Developed automated CISPR 11 Class A EMC testing workflows using spectrum analyzer software with calibration corrections and full-range emissions reporting.",
+            "Characterized thermistor R-T behavior in thermal chambers with DAQ systems for X-ray generator battery monitoring; profiled 3D X-ray image processor startup currents via oscilloscope and Python-controlled programmable power supplies."
+          ],
+          tags: ["STM32 PWM", "CISPR 11 EMC", "PCB Rework", "Creo CAD", "Thermal Chamber DAQ"]
+        },
+        {
+          role: "Verification & Validation Usability Engineering Co-op",
+          organization: "GE HealthCare",
+          location: "Madison, WI",
+          period: "May 2024 – Jan 2025",
+          highlight: false,
+          bullets: [
+            "Conducted user testing on new anesthesia machines and electronic vaporizers; upgraded software and troubleshot specifications via Bitvise SSH var logs.",
+            "Verified 40% of preliminary testing for a service user web application (projected multi-million-dollar service cost savings); authored FDA-compliant Human Factors reports and Validation plans.",
+            "Led interactive STEM engineering activities (coding, snap circuits) for local middle school girls."
+          ],
+          tags: ["Anesthesia Systems", "FDA Validation", "Bitvise SSH Logs", "Human Factors", "STEM Outreach"]
+        },
+        {
+          role: "Engineering Course Facilitator & Drop-in Tutor",
+          organization: "Undergraduate Learning Center, College of Engineering, UW–Madison",
+          location: "Madison, WI",
+          period: "Jan 2023 – May 2024",
+          highlight: false,
+          bullets: [
+            "Lectured Engineering Mechanics concepts to 15+ students, managed the course portal, developed original lectures, and led weekly facilitator meetings.",
+            "Tutored individuals and diverse engineering study groups in Calculus and Chemistry."
+          ],
+          tags: ["Engineering Mechanics", "Technical Leadership", "Calculus & Chemistry", "Mentorship"]
+        }
+      ],
+
+      // =======================================================================
+      // 6 TECHNICAL SKILL PILLARS (Portfolio Doc + Resume)
+      // =======================================================================
+      skills: [
+        {
+          code: "01 // ANALOG",
+          title: "Analog & Sensor Design",
+          items: [
+            "Photodiode / Scintillator Sensing",
+            "TIA Design",
+            "Improved Howland Pump",
+            "Comparator Thresholding",
+            "LTSpice Transient & Clipping Analysis",
+            "BJT / Op-Amp Circuits"
+          ]
+        },
+        {
+          code: "02 // PCB",
+          title: "PCB Design & Prototyping",
+          items: [
+            "KiCad",
+            "Cadence Allegro",
+            "Multi-Board Architecture",
+            "Isolated Ground Planes",
+            "Test-Point Planning",
+            "SMT Assembly & Rework",
+            "GE Certified Soldering",
+            "BOM Management"
+          ]
+        },
+        {
+          code: "03 // EMBEDDED",
+          title: "Embedded Firmware & Controls",
+          items: [
+            "STM32CubeIDE",
+            "NUCLEO-F401RE",
+            "ESP32-S3",
+            "RP2040",
+            "Arduino C++",
+            "ADC Sampling & Calibration",
+            "Software Hysteresis",
+            "UART Logging",
+            "PWM Motor Control",
+            "H-Bridge & Encoder Integration"
+          ]
+        },
+        {
+          code: "04 // VALIDATION",
+          title: "Validation & Data Analysis",
+          items: [
+            "Oscilloscopes",
+            "DMM",
+            "ADALM2000 / Scopy Bode Plots",
+            "Spectrum Analyzer (CISPR 11 EMC)",
+            "Thermal Chamber DAQ",
+            "MATLAB",
+            "Python Automation",
+            "Theory-vs-Measured Analysis"
+          ]
+        },
+        {
+          code: "05 // DIAGNOSTICS",
+          title: "Reliability & Diagnostics",
+          items: [
+            "Failure-Path Isolation",
+            "Root-Cause Troubleshooting",
+            "Diagnostic Test Interfaces",
+            "SQCS Component Validation",
+            "Interconnect / Cable Diagrams",
+            "Bitvise SSH Logs"
+          ]
+        },
+        {
+          code: "06 // ELECTROMECH",
+          title: "Electromechanical Integration",
+          items: [
+            "DC Motor Selection",
+            "Torque / Speed Tradeoffs",
+            "Brake Control & E-Stop Logic",
+            "MIL-Grade Connectors",
+            "Creo",
+            "SolidWorks",
+            "3D Printing & Clearance Prototyping"
+          ]
+        }
+      ],
+
+      // =======================================================================
+      // EDUCATION, LEADERSHIP & INTERESTS
+      // =======================================================================
+      background: {
+        education: {
+          school: "University of Wisconsin–Madison",
+          degree: "B.S. Electrical Engineering (prior Biomedical)",
+          gpa: "GPA: 3.88 / 4.0",
+          graduation: "Expected Dec 2026"
+        },
+        leadership: [
+          "Leaders in Engineering Excellence and Diversity (LEED)",
+          "Society of Women Engineers (+ SWE Tech Team)",
+          "UW House Fellow",
+          "Founder of Matcha Collective UW-Madison"
+        ],
+        interests: [
+          { label: "2026 Madison Marathon Finisher", highlight: true },
+          { label: "Rock Climbing" },
+          { label: "Hiking" },
+          { label: "Running" },
+          { label: "Skiing" },
+          { label: "Cooking" },
+          { label: "Reading" },
+          { label: "Ceramics" },
+          { label: "Tennis" }
+        ]
+      },
+
+      // =======================================================================
+      // CONNECT SECTION
+      // =======================================================================
+      contact: {
+        copy:
+          "Interested in connecting to learn more about my hardware design, analog/mixed signal engineering, power electronics, PCB layout, and/or controls? Reach out directly via email or LinkedIn!",
+        email: "jdugo@wisc.edu",
+        linkedin: "https://www.linkedin.com/in/juliana-dugo294",
+        github: "#", // EDIT ME: Replace '#' with your GitHub profile URL (e.g., "https://github.com/julianadugo")
+        resume: "Resume_Dugo_2026.pdf"
+      }
+    };
+
+    /* =========================================================================
+       GREEN + ENIG GOLD TECHNICAL SVG DIAGRAM GENERATOR
+       Automatically renders crisp schematic, PCB, oscilloscope, Bode plot,
+       and block-diagram visuals whenever an image `src` is left empty.
+       ========================================================================= */
+    function buildEngineeringSVG(type, label) {
+      const safeLabel = (label || "ENGINEERING DIAGRAM").toUpperCase();
+      let art = "";
+
+      switch (type) {
+        case "xray":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
+              <path d="M22 92 L46 100 M22 110 L46 110 M22 128 L46 120" stroke="var(--gold-accent)" stroke-dasharray="3 2" />
+              <rect x="48" y="76" width="60" height="68" rx="5" />
+              <line x1="108" y1="110" x2="140" y2="110" />
+              <polygon points="140,84 140,136 184,110" />
+              <path d="M184 110 H210 V80 H238 M210 110 V140 H238" />
+              <rect x="238" y="64" width="124" height="32" rx="4" />
+              <rect x="238" y="124" width="124" height="32" rx="4" />
+              <circle cx="210" cy="110" r="3.5" fill="var(--gold-accent)" stroke="none" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.9">
+              <text x="56" y="106">SCINT +</text>
+              <text x="56" y="119">BPW34</text>
+              <text x="147" y="113" font-size="8">TIA</text>
+              <text x="248" y="83">LM393 // BINARY</text>
+              <text x="248" y="143">STM32 // ADC uGy</text>
+            </g>`;
+          break;
+
+        case "howland":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
+              <polygon points="150,76 150,144 210,110" />
+              <path d="M88 94 H150 M88 126 H150 M210 110 H276" />
+              <path d="M122 94 V54 H238 V110" stroke-dasharray="3 3" opacity="0.85" />
+              <path d="M122 126 V164 H238 V110" />
+              <path d="M276 110 V158" stroke="var(--gold-accent)" />
+              <rect x="262" y="158" width="28" height="22" rx="3" stroke="var(--gold-accent)" />
+              <circle cx="276" cy="110" r="3.5" fill="var(--gold-accent)" stroke="none" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.9">
+              <text x="157" y="99">+</text>
+              <text x="157" y="127">−</text>
+              <text x="157" y="113" font-size="7.5">OPA445</text>
+              <text x="54" y="97">DDS</text>
+              <text x="286" y="106">±5mA AC</text>
+              <text x="296" y="172" fill="var(--gold-accent)" font-size="7.5">24V CLAMP</text>
+            </g>`;
+          break;
+
+        case "pcb":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.4" fill="none">
+              <rect x="64" y="38" width="272" height="142" rx="8" />
+              <rect x="86" y="60" width="66" height="98" rx="4" stroke-dasharray="4 3" />
+              <rect x="172" y="60" width="142" height="26" rx="3" />
+              <rect x="172" y="96" width="142" height="26" rx="3" />
+              <rect x="172" y="132" width="142" height="26" rx="3" />
+              <path d="M152 74 H172 M152 109 H172 M152 145 H172" />
+              <circle cx="76" cy="50" r="4" stroke="var(--gold-accent)" />
+              <circle cx="324" cy="50" r="4" stroke="var(--gold-accent)" />
+              <circle cx="76" cy="168" r="4" stroke="var(--gold-accent)" />
+              <circle cx="324" cy="168" r="4" stroke="var(--gold-accent)" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.9">
+              <text x="95" y="112">GLOBAL_GND</text>
+              <text x="182" y="76">ISO CH1–CH2 // ±40V</text>
+              <text x="182" y="112">ISO CH3–CH4 // ±40V</text>
+              <text x="182" y="148">0 DRC • SPLIT PLANES</text>
+            </g>`;
+          break;
+
+        case "bode":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="0.8" opacity="0.25">
+              <line x1="56" y1="50" x2="352" y2="50" />
+              <line x1="56" y1="88" x2="352" y2="88" />
+              <line x1="56" y1="126" x2="352" y2="126" />
+              <line x1="56" y1="164" x2="352" y2="164" />
+              <line x1="115" y1="42" x2="115" y2="174" />
+              <line x1="194" y1="42" x2="194" y2="174" />
+              <line x1="273" y1="42" x2="273" y2="174" />
+            </g>
+            <path d="M56 156 Q 82 96, 118 82 L 266 80 Q 304 82, 352 152"
+                  fill="none" stroke="var(--accent-primary)" stroke-width="2.3" />
+            <line x1="56" y1="92" x2="352" y2="92" stroke="var(--gold-accent)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.88">
+              <text x="64" y="68">Av ≈ 21.4–22.2 V/V</text>
+              <text x="278" y="106" fill="var(--gold-accent)">-3 dB</text>
+              <text x="58" y="182">10 Hz</text>
+              <text x="182" y="182">10 kHz</text>
+              <text x="310" y="182">25 MHz</text>
+            </g>`;
+          break;
+
+        case "motor":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.8" fill="none">
+              <path d="M48 136 H82 V74 H134 V136 H186 V74 H238 V136 H290 V74 H342 V136" />
+              <path d="M48 156 H104 V108 H156 V156 H208 V108 H260 V156 H312 V108 H352"
+                    stroke="var(--gold-accent)" stroke-width="1.3" opacity="0.85" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.9">
+              <text x="50" y="60">CH1: PWM 17.66 kHz (3.36V)</text>
+              <text x="50" y="176" fill="var(--gold-accent)">CH2: ENC 26.40 kHz QUADRATURE</text>
+            </g>`;
+          break;
+
+        case "theremin":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.4" fill="none">
+              <rect x="40" y="62" width="66" height="34" rx="4" />
+              <rect x="40" y="118" width="66" height="34" rx="4" />
+              <circle cx="144" cy="107" r="14" stroke="var(--gold-accent)" />
+              <path d="M136 99 L152 115 M152 99 L136 115" stroke="var(--gold-accent)" />
+              <path d="M106 79 H122 V107 H130 M106 135 H122 V107" />
+              <rect x="180" y="88" width="66" height="38" rx="4" />
+              <path d="M158 107 H180 M246 107 H272" />
+              <polygon points="272,84 272,130 318,107" />
+              <path d="M318 107 H354" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="7.8" opacity="0.9">
+              <text x="48" y="82">LC FIXED</text>
+              <text x="48" y="138">LC VAR</text>
+              <text x="187" y="105">LPF +</text>
+              <text x="187" y="117">SHAPER</text>
+              <text x="276" y="110">VCA</text>
+              <text x="322" y="99" fill="var(--gold-accent)">CLASS-D</text>
+            </g>`;
+          break;
+
+        case "diag":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
+              <rect x="44" y="66" width="96" height="84" rx="6" />
+              <rect x="180" y="66" width="166" height="84" rx="6" />
+              <path d="M140 88 H180 M140 108 H180 M140 128 H180" />
+              <circle cx="212" cy="96" r="6" fill="var(--accent-primary)" />
+              <circle cx="240" cy="96" r="6" fill="var(--accent-primary)" />
+              <circle cx="268" cy="96" r="6" fill="var(--gold-accent)" />
+              <rect x="204" y="118" width="118" height="18" rx="3" stroke-dasharray="3 2" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.9">
+              <text x="58" y="104">GOLEM</text>
+              <text x="58" y="118">TEST SEQ</text>
+              <text x="286" y="99">LEDS</text>
+              <text x="212" y="130">SERIAL PASS/FAIL</text>
+            </g>`;
+          break;
+
+        case "biomed":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
+              <rect x="54" y="56" width="112" height="104" rx="8" />
+              <rect x="74" y="80" width="72" height="56" rx="4" stroke-dasharray="4 3" stroke="var(--gold-accent)" />
+              <rect x="216" y="68" width="122" height="80" rx="6" />
+              <path d="M166 94 H216 M166 124 H216" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.2" opacity="0.9">
+              <text x="80" y="111">GRAFT CHAMB</text>
+              <text x="232" y="102">ARDUINO UNO</text>
+              <text x="232" y="118" fill="var(--gold-accent)">TEMP + MTS</text>
+            </g>`;
+          break;
+
+        case "mech":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.8" fill="none">
+              <path d="M126 56 V142 H292" />
+              <circle cx="126" cy="142" r="14" stroke="var(--gold-accent)" />
+              <path d="M154 142 A28 28 0 0 0 126 114" stroke-dasharray="3 2" />
+              <rect x="164" y="130" width="122" height="12" rx="2" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.9">
+              <text x="150" y="112" fill="var(--gold-accent)">90° HINGE</text>
+              <text x="166" y="162">MACHINED ALUMINUM</text>
+            </g>`;
+          break;
+
+        case "rfid":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.6" fill="none">
+              <rect x="64" y="88" width="116" height="42" rx="21" />
+              <path d="M204 94 A24 24 0 0 1 204 124" stroke="var(--gold-accent)" />
+              <path d="M220 82 A38 38 0 0 1 220 136" stroke="var(--gold-accent)" />
+              <rect x="248" y="74" width="92" height="70" rx="6" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="8.2" opacity="0.9">
+              <text x="90" y="112">RFID PERCH</text>
+              <text x="262" y="104">ARDUINO</text>
+              <text x="262" y="120" fill="var(--gold-accent)">PIT LOGGER</text>
+            </g>`;
+          break;
+
+        default:
+          // Oscilloscope Waveform / Generic Schematic
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="0.9" opacity="0.22">
+              <line x1="48" y1="54" x2="352" y2="54" />
+              <line x1="48" y1="110" x2="352" y2="110" />
+              <line x1="48" y1="166" x2="352" y2="166" />
+              <line x1="124" y1="42" x2="124" y2="176" />
+              <line x1="200" y1="42" x2="200" y2="176" />
+              <line x1="276" y1="42" x2="276" y2="176" />
+            </g>
+            <path d="M48 110 Q 74 48, 100 110 T 152 110 T 204 110 T 256 110 T 308 110 T 352 110"
+                  fill="none" stroke="var(--accent-primary)" stroke-width="2.3" />
+            <path d="M48 110 Q 86 78, 124 110 T 200 110 T 276 110 T 352 110"
+                  fill="none" stroke="var(--gold-accent)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.8" />`;
+      }
+
+      return `
+        <svg viewBox="0 0 400 220" class="w-full h-full" role="img" aria-label="${safeLabel}">
+          <rect width="400" height="220" fill="transparent" />
+          ${art}
+          <text x="18" y="204" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5">
+            FIG // ${safeLabel}
+          </text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Renders either a real image (with graceful placeholder fallback) or the
+     * green+gold inline technical SVG diagram.
+     */
+    function renderVisualHTML(item) {
+      if (item && item.src && item.src.trim() !== "") {
+        const label = item.label || item.title || "Engineering Visual";
+        const fallback = `https://placehold.co/800x450/0f1a15/34d399?text=${encodeURIComponent(label)}`;
+        return `
+          <img src="${item.src}"
+               alt="${label}"
+               class="w-full h-full object-cover"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='${fallback}';" />
+        `;
+      }
+      return buildEngineeringSVG(item?.svgType, item?.label || item?.title);
+    }
+
+    /* =========================================================================
+       STATE & RENDERING ENGINE
+       ========================================================================= */
+    let activeCategory = "All";
+    let activeProjectId = null;
+
+    function renderNavigationAndHero() {
+      const { profile, navigation } = PORTFOLIO_DATA;
+
+      document.title = `${profile.name} | Electrical Engineering Portfolio`;
+      document.getElementById("nav-resume-btn").href = profile.resumeUrl;
+      document.getElementById("hero-status-text").textContent = profile.statusText;
+      document.getElementById("hero-name").textContent = profile.name;
+      document.getElementById("hero-subheadline").textContent = profile.subheadline;
+      document.getElementById("hero-summary").textContent = profile.summary;
+
+      document.getElementById("desktop-nav-links").innerHTML = navigation.map(item => `
+        <a href="${item.href}"
+           class="px-3.5 py-2 rounded-lg text-sm font-medium theme-text-secondary hover:theme-accent-text transition-colors">
+          ${item.label}
+        </a>
+      `).join("");
+
+      document.getElementById("mobile-menu").innerHTML = navigation.map(item => `
+        <a href="${item.href}"
+           class="block px-3 py-2.5 rounded-lg text-sm font-medium theme-text-secondary hover:theme-accent-text">
+          ${item.label}
+        </a>
+      `).join("") + `
+        <a href="${profile.resumeUrl}" target="_blank" rel="noopener noreferrer"
+           class="block px-3 py-2.5 rounded-lg text-sm font-mono-tech font-medium theme-accent-text">
+          Download Resume_Dugo_2026.pdf ↗
+        </a>
+      `;
+
+      document.getElementById("hero-ctas").innerHTML = `
+        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 text-sm theme-btn-primary">
+          <span>Explore Projects</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <a href="${profile.resumeUrl}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-3 text-sm font-mono-tech font-medium theme-btn-secondary">
+          <span>Download Resume</span>
+          <span class="text-xs opacity-75">↗</span>
+        </a>
+        <a href="#connect" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium theme-btn-secondary">
+          <span>Connect</span>
+        </a>
+      `;
+
+      document.getElementById("hero-stats").innerHTML = profile.stats.map((st, idx) => `
+        <div class="theme-card p-4 sm:p-5 flex flex-col justify-between gap-1">
+          <span class="font-mono-tech text-lg sm:text-xl font-bold ${idx === 0 || idx === 3 ? 'theme-gold-text' : 'theme-accent-text'}">
+            ${st.value}
+          </span>
+          <span class="text-xs sm:text-sm theme-text-muted">${st.label}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderProjectFilters() {
+      const container = document.getElementById("project-filters");
+      container.innerHTML = PORTFOLIO_DATA.projectCategories.map(cat => {
+        const isActive = cat === activeCategory;
+        const count = cat === "All"
+          ? PORTFOLIO_DATA.projects.length
+          : PORTFOLIO_DATA.projects.filter(p => p.categories.includes(cat)).length;
+
+        return `
+          <button type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  data-category="${cat}"
+                  class="filter-tab px-3.5 py-2 text-xs sm:text-sm font-mono-tech cursor-pointer ${isActive ? 'active' : ''}">
+            ${cat} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderProjectFilters();
+          renderProjectsGrid();
+        });
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById("projects-grid");
+      const filtered = activeCategory === "All"
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter(p => p.categories.includes(activeCategory));
+
+      grid.innerHTML = filtered.map(project => `
+        <article class="theme-card theme-card-interactive overflow-hidden flex flex-col cursor-pointer group"
+                 tabindex="0"
+                 role="button"
+                 aria-label="View case study for ${project.title}"
+                 data-project-id="${project.id}">
+          <!-- Green + Gold Engineering Preview -->
+          <div class="aspect-[16/9] w-full theme-elevated border-0 border-b theme-border rounded-none overflow-hidden relative">
+            ${renderVisualHTML(project.cover)}
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 text-[11px] font-mono-tech font-medium theme-badge-green backdrop-blur-sm">
+                ${project.categories[0]}
+              </span>
+              ${project.statusBadge ? `
+                <span class="px-2.5 py-1 text-[11px] font-mono-tech font-semibold ${project.featured ? 'theme-badge-gold' : 'theme-badge-green'} backdrop-blur-sm">
+                  ${project.featured ? '★ ' : ''}${project.statusBadge}
+                </span>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <p class="font-mono-tech text-[11px] uppercase tracking-wider theme-text-muted">${project.context}</p>
+              <h3 class="text-lg font-bold theme-text-primary group-hover:theme-accent-text transition-colors leading-snug">
+                ${project.title}
+              </h3>
+              <p class="text-sm theme-text-secondary leading-relaxed line-clamp-2">
+                ${project.shortSummary}
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.slice(0, 4).map(t => `
+                  <span class="px-2 py-1 text-[11px] font-mono-tech theme-chip">${t}</span>
+                `).join("")}
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t theme-border">
+                <span class="text-xs font-mono-tech theme-text-muted">
+                  ${project.deliverables ? project.deliverables.length : 1} Deliverable${(project.deliverables?.length || 1) > 1 ? 's' : ''}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-mono-tech font-semibold theme-accent-text group-hover:translate-x-1 transition-transform">
+                  View Case Study →
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-project-id]").forEach(card => {
+        const open = () => openCaseStudyModal(card.dataset.projectId);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       RICH ENGINEERING CASE STUDY MODAL
+       ========================================================================= */
+    function openCaseStudyModal(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+      activeProjectId = projectId;
+
+      // Modal Header Badges
+      document.getElementById("modal-badges").innerHTML = `
+        ${project.statusBadge ? `
+          <span class="px-2.5 py-0.5 text-xs font-mono-tech font-semibold ${project.featured ? 'theme-badge-gold' : 'theme-badge-green'}">
+            ${project.featured ? '★ ' : ''}${project.statusBadge}
+          </span>
+        ` : ''}
+        ${project.categories.map(c => `
+          <span class="px-2.5 py-0.5 text-xs font-mono-tech theme-chip">${c}</span>
+        `).join("")}
+      `;
+      document.getElementById("modal-title").textContent = project.title;
+      document.getElementById("modal-context").textContent = project.context;
+
+      // Build Signal Chain Flow Strip
+      const signalSteps = (project.signalChain || "").split("→").map(s => s.trim()).filter(Boolean);
+      const signalChainHTML = signalSteps.length ? `
+        <div class="space-y-2.5">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">Signal Chain &amp; System Architecture</h4>
+          <div class="flex flex-wrap items-center gap-2 p-4 theme-elevated">
+            ${signalSteps.map((step, i) => `
+              <span class="signal-node px-3 py-1.5 text-xs font-mono-tech theme-text-primary">${step}</span>
+              ${i < signalSteps.length - 1 ? `<span class="font-mono-tech text-sm font-bold theme-gold-text" aria-hidden="true">→</span>` : ''}
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      // Optional Metrics / Data Table (Common Base Amp & VSID Motor Selection)
+      const metricsTableHTML = project.metricsTable ? `
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">${project.metricsTable.title}</h4>
+          <div class="overflow-x-auto rounded-xl border theme-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="theme-elevated border-b theme-border">
+                  ${project.metricsTable.headers.map(h => `
+                    <th class="px-4 py-3 font-mono-tech text-xs font-semibold theme-accent-text whitespace-nowrap">${h}</th>
+                  `).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y theme-border">
+                ${project.metricsTable.rows.map(row => `
+                  <tr class="hover:bg-emerald-500/5 transition-colors">
+                    ${row.map((cell, idx) => `
+                      <td class="px-4 py-3 ${idx === 0 ? 'font-mono-tech font-medium theme-text-primary' : 'theme-text-secondary'}">${cell}</td>
+                    `).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : "";
+
+      // Optional Future Improvements
+      const futureHTML = project.futureImprovements && project.futureImprovements.length ? `
+        <div class="theme-elevated p-5 space-y-2.5">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-gold-text">Future Improvements &amp; Value Creation</h4>
+          <ul class="space-y-2 text-sm theme-text-secondary">
+            ${project.futureImprovements.map(item => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span>${item}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      ` : "";
+
+      // Assemble Full Case Study Body
+      document.getElementById("modal-scroll-body").innerHTML = `
+        <!-- Project Goal Callout -->
+        <div class="theme-elevated p-5 border-l-4" style="border-left-color: var(--accent-primary);">
+          <p class="font-mono-tech text-[11px] uppercase tracking-widest theme-accent-text mb-1.5">Project Goal / Snapshot</p>
+          <p class="text-sm sm:text-base font-medium theme-text-primary leading-relaxed">${project.goal}</p>
+          ${project.ongoingNote ? `
+            <p class="mt-3 pt-3 border-t theme-border text-xs font-mono-tech theme-gold-text">${project.ongoingNote}</p>
+          ` : ''}
+        </div>
+
+        ${signalChainHTML}
+
+        <!-- 1. Problem Statement -->
+        <div class="space-y-2">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">1. Problem Statement</h4>
+          <p class="text-sm sm:text-base theme-text-secondary leading-relaxed">${project.problemStatement}</p>
+        </div>
+
+        <!-- 2. My Responsibilities -->
+        <div class="space-y-2.5">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">2. My Responsibilities</h4>
+          <ul class="space-y-2 text-sm theme-text-secondary leading-relaxed">
+            ${project.responsibilities.map(r => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>${r}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <!-- 3. Design Process, Architecture & Tradeoffs -->
+        <div class="space-y-4">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">3. Design Process, Architecture &amp; Tradeoffs</h4>
+          <p class="text-sm sm:text-base theme-text-secondary leading-relaxed">${project.architecture}</p>
+          <div class="theme-elevated p-5 space-y-2.5">
+            <p class="font-mono-tech text-xs uppercase tracking-wider theme-gold-text">Key Tradeoffs &amp; Engineering Challenges</p>
+            <ul class="space-y-2 text-sm theme-text-secondary leading-relaxed">
+              ${project.tradeoffs.map(t => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                  <span>${t}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        </div>
+
+        ${metricsTableHTML}
+
+        <!-- 4. Technical Deliverables & Gallery -->
+        <div class="space-y-3">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">4. Technical Deliverables &amp; Gallery</h4>
+          ${project.confidentialNote ? `
+            <div class="p-4 rounded-xl text-xs sm:text-sm font-mono-tech theme-badge-gold rounded-xl">
+              ${project.confidentialNote}
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${project.deliverables.map(del => `
+              <figure class="theme-elevated overflow-hidden flex flex-col">
+                <div class="aspect-[16/9] w-full border-b theme-border overflow-hidden">
+                  ${renderVisualHTML(del)}
+                </div>
+                <figcaption class="p-3.5 space-y-1">
+                  <p class="font-mono-tech text-xs font-semibold theme-text-primary">${del.title}</p>
+                  <p class="text-xs theme-text-muted leading-relaxed">${del.caption}</p>
+                </figcaption>
+              </figure>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- 5. Results & Engineering Takeaway -->
+        <div class="space-y-4">
+          <h4 class="font-mono-tech text-xs uppercase tracking-widest theme-accent-text">5. Results &amp; Engineering Takeaway</h4>
+          <ul class="space-y-2 text-sm theme-text-secondary leading-relaxed">
+            ${project.results.map(res => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>${res}</span>
+              </li>
+            `).join("")}
+          </ul>
+
+          ${futureHTML}
+
+          <div class="p-5 rounded-xl border" style="background-color: var(--accent-glow); border-color: var(--accent-border);">
+            <p class="font-mono-tech text-[11px] uppercase tracking-widest theme-accent-text mb-1">Portfolio Takeaway</p>
+            <p class="text-sm sm:text-base font-medium theme-text-primary leading-relaxed">${project.takeaway}</p>
+          </div>
+        </div>
+
+        <!-- Tools Used Footer -->
+        <div class="pt-4 border-t theme-border flex flex-wrap items-center gap-2">
+          <span class="font-mono-tech text-xs theme-text-muted mr-1">Tools &amp; Tech:</span>
+          ${project.tags.map(t => `<span class="px-2.5 py-1 text-xs font-mono-tech theme-chip">${t}</span>`).join("")}
+        </div>
+      `;
+
+      const modal = document.getElementById("project-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("modal-scroll-body").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      document.getElementById("modal-close-btn").focus();
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById("project-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeProjectId = null;
+    }
+
+    /* =========================================================================
+       EXPERIENCE, SKILLS, BACKGROUND & CONNECT RENDERERS
+       ========================================================================= */
+    function renderExperience() {
+      const container = document.getElementById("experience-timeline");
+      const html = PORTFOLIO_DATA.experience.map(exp => `
+        <div class="relative reveal">
+          <!-- PCB Plated Via Node -->
+          <span class="timeline-via ${exp.highlight ? 'timeline-via-gold' : ''} absolute -left-[25px] sm:-left-[33px] top-6 w-3.5 h-3.5 rounded-full" aria-hidden="true"></span>
+
+          <div class="theme-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b theme-border pb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold theme-text-primary">${exp.role}</h3>
+                ${exp.organizationUrl ? `
+                  <a href="${exp.organizationUrl}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 text-sm sm:text-base font-medium theme-accent-text hover:underline underline-offset-4 mt-0.5 transition-colors">
+                    <span>${exp.organization}</span>
+                    <span class="font-mono-tech text-xs opacity-80" aria-hidden="true">↗</span>
+                  </a>
+                ` : `
+                  <p class="text-sm sm:text-base font-medium theme-accent-text mt-0.5">${exp.organization}</p>
+                `}
+              </div>
+              <div class="sm:text-right shrink-0">
+                <p class="font-mono-tech text-xs font-semibold theme-text-primary">${exp.period}</p>
+                <p class="font-mono-tech text-xs theme-text-muted mt-0.5">${exp.location}</p>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm theme-text-secondary leading-relaxed">
+              ${exp.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>${b}</span>
+                </li>
+              `).join("")}
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${exp.tags.map(tag => `<span class="px-2.5 py-1 text-xs font-mono-tech theme-chip">${tag}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      container.insertAdjacentHTML("beforeend", html);
+    }
+
+    function renderSkills() {
+      document.getElementById("skills-grid").innerHTML = PORTFOLIO_DATA.skills.map(pillar => `
+        <div class="theme-card p-6 flex flex-col justify-between space-y-4 reveal">
+          <div class="space-y-1 border-b theme-border pb-3">
+            <p class="font-mono-tech text-[11px] uppercase tracking-widest theme-gold-text">${pillar.code}</p>
+            <h3 class="text-base sm:text-lg font-bold theme-text-primary">${pillar.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 flex-1 content-start">
+            ${pillar.items.map(item => `
+              <span class="px-2.5 py-1.5 text-xs font-mono-tech theme-chip">${item}</span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBackground() {
+      const { education, leadership, interests } = PORTFOLIO_DATA.background;
+      document.getElementById("background-grid").innerHTML = `
+        <div class="theme-card p-6 space-y-4 reveal">
+          <div class="flex items-center justify-between border-b theme-border pb-3">
+            <h3 class="text-lg font-bold theme-text-primary">Education</h3>
+            <span class="font-mono-tech text-[11px] theme-gold-text">EDU</span>
+          </div>
+          <div class="space-y-1.5">
+            <p class="font-semibold theme-text-primary">${education.school}</p>
+            <p class="text-sm theme-text-secondary">${education.degree}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 text-xs font-mono-tech font-semibold theme-badge-gold">${education.gpa}</span>
+            <span class="px-3 py-1 text-xs font-mono-tech theme-badge-green">${education.graduation}</span>
+          </div>
+        </div>
+
+        <div class="theme-card p-6 space-y-4 reveal">
+          <div class="flex items-center justify-between border-b theme-border pb-3">
+            <h3 class="text-lg font-bold theme-text-primary">Leadership &amp; Involvement</h3>
+            <span class="font-mono-tech text-[11px] theme-accent-text">CAMPUS</span>
+          </div>
+          <ul class="space-y-2.5 text-sm theme-text-secondary">
+            ${leadership.map(item => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>${item}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="theme-card p-6 space-y-4 reveal">
+          <div class="flex items-center justify-between border-b theme-border pb-3">
+            <h3 class="text-lg font-bold theme-text-primary">Interests &amp; Milestones</h3>
+            <span class="font-mono-tech text-[11px] theme-accent-text">LIFE</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${interests.map(item => `
+              <span class="px-2.5 py-1.5 text-xs font-mono-tech ${item.highlight ? 'theme-badge-gold font-semibold' : 'theme-chip'}">
+                ${item.highlight ? '★ ' : ''}${item.label}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConnect() {
+      const { copy, email, linkedin, github, resume } = PORTFOLIO_DATA.contact;
+
+      // Safely resolve the connect paragraph (supports #connect-copy or fallback inside #connect)
+      const connectCopyEl =
+        document.getElementById("connect-copy") ||
+        document.querySelector("#connect p:not(.font-mono-tech)");
+      if (connectCopyEl) {
+        connectCopyEl.textContent = copy;
+      }
+
+      // Safely populate the connect action buttons
+      const connectLinksEl = document.getElementById("connect-links");
+      if (!connectLinksEl) return;
+
+      connectLinksEl.innerHTML = `
+        <a href="mailto:${email}" class="inline-flex items-center gap-2 px-5 py-3 text-sm theme-btn-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Email: ${email}</span>
+        </a>
+
+        <button type="button" id="copy-email-btn"
+                class="inline-flex items-center gap-2 px-4 py-3 text-sm font-mono-tech font-medium theme-btn-secondary cursor-pointer">
+          <span>Copy Email</span>
+          <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+          </svg>
+        </button>
+
+        <a href="${linkedin}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold theme-btn-secondary">
+          <span>LinkedIn</span>
+          <span class="font-mono-tech text-xs opacity-75">↗</span>
+        </a>
+
+        <a href="${resume}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-3 text-sm font-mono-tech font-medium theme-btn-secondary">
+          <span>Download Resume</span>
+          <span class="text-xs opacity-75">↗</span>
+        </a>
+
+        <a href="${github}" ${github !== '#' ? 'target="_blank" rel="noopener noreferrer"' : ''}
+           title="Update contact.github in PORTFOLIO_DATA to link your GitHub profile"
+           class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium theme-btn-secondary">
+          <span>GitHub</span>
+          <span class="font-mono-tech text-xs opacity-75">↗</span>
+        </a>
+      `;
+
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          copyToClipboard(email, `Copied ${email} to clipboard`);
+        });
+      }
+    }
+
+    /* =========================================================================
+       THEME TOGGLE (DARK PCB DEFAULT), TOAST, CLIPBOARD & SCROLL REVEAL
+       ========================================================================= */
+    function initTheme() {
+      let stored = null;
+      try { stored = localStorage.getItem("jd-portfolio-theme"); } catch (e) {}
+      applyTheme(stored || "dark");
+
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme") || "dark";
+          const next = current === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem("jd-portfolio-theme", next); } catch (e) {}
+        });
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const iconSun = document.getElementById("icon-sun");
+      const iconMoon = document.getElementById("icon-moon");
+      if (iconSun) iconSun.classList.toggle("hidden", theme !== "dark");
+      if (iconMoon) iconMoon.classList.toggle("hidden", theme === "dark");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2600);
+    }
+
+    function copyToClipboard(text, message) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(message);
+      } catch (err) {
+        showToast("Unable to copy automatically — please copy jdugo@wisc.edu manually.");
+      }
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function initInteractions() {
+      const closeBtn = document.getElementById("modal-close-btn");
+      const modal = document.getElementById("project-modal");
+      if (closeBtn) closeBtn.addEventListener("click", closeCaseStudyModal);
+      if (modal) {
+        modal.addEventListener("click", e => {
+          if (e.target.id === "project-modal") closeCaseStudyModal();
+        });
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && activeProjectId) closeCaseStudyModal();
+      });
+
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = !mobileMenu.classList.contains("hidden");
+          mobileMenu.classList.toggle("hidden", isOpen);
+          menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        });
+        mobileMenu.addEventListener("click", e => {
+          if (e.target.tagName === "A") {
+            mobileMenu.classList.add("hidden");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    }
+
+    function initPortfolio() {
+      try {
+        initTheme();
+        renderNavigationAndHero();
+        renderProjectFilters();
+        renderProjectsGrid();
+        renderExperience();
+        renderSkills();
+        renderBackground();
+        renderConnect();
+        initInteractions();
+        initScrollReveal();
+      } catch (err) {
+        console.error("Portfolio initialization error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initPortfolio);
+    } else {
+      initPortfolio();
+    }
+  </script>
+</body>
+</html>
