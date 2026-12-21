@@ -769,49 +769,51 @@
           title: "Portable Neural Brain Stimulator (NeuroSine)",
           context: "Fall 2026 • UW–Madison ECE 455 Capstone",
           featured: true,
-          statusBadge: "Featured • In Progress",
+          statusBadge: "Featured • Complete",
           categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Biomedical & Mechanical"],
           shortSummary:
-            "Wearable temporal interference deep brain stimulation platform with 4 isolated ±5 mA AC Improved Howland Current Pumps and modular KiCad PCBs.",
-          tags: ["KiCad", "LTSpice", "OPA445 Howland Pump", "Isolated Power", "ESP32-S3 & RP2040", "$700 BOM"],
+            "Completed capstone prototype exploring noninvasive temporal interference with modular isolated channels and a Howland current pump.",
+          tags: ["KiCad", "LTspice", "Howland Current Pump", "Isolated Power", "SOLIDWORKS", "ESP32-S3 & RP2040"],
           cover: { src: "", svgType: "howland", label: "OPA445 Howland Pump & 4-Ch PCB" },
           goal:
-            "Build a portable, wearable temporal interference deep brain stimulation (DBS) device generating isolated sinusoidal current channels (±5 mA AC up to 30 kHz, 0.1 mA/sec ramp) on modular motherboard-daughterboard KiCad PCBs.",
+            "Develop a portable, modular research prototype to explore noninvasive temporal interference using isolated stimulation channels and a Howland current pump.",
           ongoingNote:
-            "Note: This capstone project is currently in progress. Prototype Howland current pump testing is verified, and full motherboard-daughterboard integration testing and final documentation are actively underway.",
+            "Capstone complete. NeuroSine is a research prototype, not a clinically validated device; design targets and individual subsystem tests should not be interpreted as proof of patient safety or full-system performance.",
           signalChain:
-            "ESP32-S3 Motherboard → Isolated I2C (ISO1640B) → 4× RP2040 DDS Daughter Cards → AD5662 DAC → OPA445 Improved Howland Pump → 24V Zener / Optocoupler Safety Monitor",
+            "ESP32-S3 Motherboard → Isolated Communication → RP2040 Daughtercard → AD5662 DAC → OPA445 Improved Howland Pump → Test Load",
           problemStatement:
-            "Traditional deep brain stimulation requires invasive surgery or bulky laboratory equipment. NeuroSine creates a portable, wearable system that outputs isolated AC sinusoidal currents (up to 30 kHz) for noninvasive temporal interference in deep brain regions, strictly bounded to ±5 mA per port with a 0.1 mA/sec modulation ramp for patient safety and comfort.",
+            "The team explored a portable alternative to bulky laboratory equipment for research into temporal interference. The prototype uses a modular motherboard and isolated daughtercards to combine embedded control, isolated power, and analog current generation.",
           responsibilities: [
             "Redesigned the analog current source to an Improved Howland Current Pump topology using high-voltage OPA445 op-amps to drive variable tissue loads.",
             "Simulated transient response in LTSpice to eliminate harmonic distortion and evaluate voltage clipping across load impedances up to 6 kΩ.",
             "Upgraded board interconnects from fragile 1 mm pitch headers to rugged 2 mm Samtec board-to-board connectors and a Würth Elektronik WR-DC power jack.",
             "Corrected legacy design bugs including inverted isolated DC/DC converter footprints on the daughter cards.",
-            "Created KiCad schematics and multi-board PCB layouts for the Motherboard and 4 isolated Daughter Cards with separated GLOBAL_GND and local GND planes.",
-            "Managed the $700 project BOM, cross-referencing out-of-stock parts (e.g., replacing ISO1641BDR with drop-in bidirectional ISO1640BQDRQ1)."
+            "Created KiCad schematics and multi-board PCB layouts for a motherboard supporting up to four isolated daughtercards, with separate global and local grounds.",
+            "Worked on the isolated ±40 V supply design, PCB assembly, and a SOLIDWORKS enclosure with battery integration.",
+            "Checked connector placement, replacement part pinouts, footprints, and component availability alongside enclosure fit."
           ],
           architecture:
-            "An ESP32-S3 motherboard provides wireless control, battery monitoring, and OLED interface, communicating over isolated I2C to four horizontal daughter cards (32 mm spacing, mounted top and bottom for a compact wearable footprint). Each daughter card uses an RP2040 for Direct Digital Synthesis (DDS), an AD5662 16-bit DAC, isolated ±40V rails, and an OPA445 Improved Howland Pump.",
+            "An ESP32-S3 motherboard supports up to four isolated daughtercards. The daughtercard architecture combines an RP2040, an AD5662 DAC, isolated power, and an OPA445 Improved Howland Current Pump; enclosure and battery integration were developed in parallel with the electronics.",
           tradeoffs: [
             "Sine Wave Distortion: Traced legacy peak rounding in LTSpice to a resistor in the buffer op-amp feedback path; setting it to 0 Ω restored a pure sinusoid.",
-            "Clipping vs. Clinical Safety: Legacy ±30V rails (±28V swing) clipped near 5.6 kΩ, turning the current source into an unsafe voltage source. Recommended ±40V rails with a 5 kΩ impedance cutoff.",
-            "Hardware Fault Protection: Added a common-cathode 24V Zener pair (24.7V bidirectional clamp) driving an optocoupler that pulls I_Sense low to shut down the channel before skin heating or clipping occurs.",
-            "Channel Isolation: Separated GLOBAL_GND from each daughter card's local GND to prevent inter-channel current leakage that would disrupt temporal interference."
+            "Supply headroom vs. load: LTspice was used to investigate how rail voltage and load impedance affect current-source clipping.",
+            "Protection design: Fault monitoring was considered, but the installed protection components and integrated fault-trip performance require confirmation before making safety claims.",
+            "Channel isolation: The design separates global and daughtercard-local grounds to limit unintended current paths between channels.",
+            "Packaging: Connector placement and enclosure fit were considered alongside circuit and PCB design."
           ],
           deliverables: [
-            { src: "", svgType: "howland", title: "LTSpice Clipping & Fault Simulations", caption: "±30V vs ±40V rail sweep across 2–6 kΩ loads plus 24V Zener + 4N25 optocoupler I_Sense trigger." },
-            { src: "", svgType: "pcb", title: "KiCad Motherboard & Daughter Card Layouts", caption: "Motherboard (32 mm channel spacing) and Daughter Card v1/v2 with split GLOBAL_GND / local GND." },
-            { src: "", svgType: "scope", title: "Keysight Scope Verification (5 mA AC)", caption: "Prototype Howland PCB delivering clean 2.0783 kHz, 11.9 Vpp sinusoid (5 mA across test load)." },
-            { src: "", svgType: "bom", title: "Fabricated Hardware & $700 BOM Tracker", caption: "Assembled ESP32-S3 motherboard, RP2040 daughter card, and drop-in ISO1640B sourcing sheet." }
+            { src: "", svgType: "howland", title: "Current Pump Design & Simulation", caption: "Conceptual illustration of the Howland current pump; not a measured waveform." },
+            { src: "", svgType: "pcb", title: "Motherboard & Daughtercard Layouts", caption: "Conceptual illustration of the modular PCB architecture; not a board render." },
+            { src: "Final_Prototype_Neurosine.jpeg", svgType: "scope", title: "Prototype Bench Testing", caption: "Illustrative scope graphic; the current-pump subsystem was examined on a resistive dummy load." },
+            { src: "", svgType: "bom", title: "Final Poster & Demo", caption: "The completed capstone was documented in a final poster and a short prototype demo; illustration only." }
           ],
           results: [
-            "Verified the Improved Howland Current Pump on a dedicated prototype PCB delivering a constant 5 mA sinusoidal current across varied load resistors.",
-            "Fabricated and populated the ESP32-S3 motherboard and isolated RP2040 daughter card PCBs for active system integration.",
-            "Maintained project schedule within the $700 budget through proactive BOM management and IC cross-referencing."
+            "Completed the ECE 455 capstone with a final poster and prototype demonstration.",
+            "Examined the prototype Howland current-pump subsystem on a resistive dummy load using an oscilloscope; this subsystem check does not establish full-system or clinical performance.",
+            "Developed modular PCB hardware, isolated power, and enclosure and battery integration while iterating on practical assembly and fit."
           ],
           takeaway:
-            "Demonstrates advanced analog simulation, critical medical-device safety circuit design, and end-to-end modular multi-board KiCad PCB engineering."
+            "A completed research capstone combining analog and PCB design, isolated power, enclosure integration, simulation, and bench troubleshooting—not a clinically validated device."
         },
         {
           id: "isolated-sab-converter",
