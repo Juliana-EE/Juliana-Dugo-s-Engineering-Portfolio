@@ -761,57 +761,9 @@
       ],
 
       // =======================================================================
-      // ALL 9 ENGINEERING PROJECTS & CASE STUDIES
+      // ALL 10 ENGINEERING PROJECTS & CASE STUDIES
       // =======================================================================
       projects: [
-        {
-          id: "xray-detection-feedback",
-          title: "X-Ray Detection Feedback System",
-          context: "Summer 2026 • GE HealthCare (Salt Lake City, UT)",
-          featured: true,
-          statusBadge: "Featured",
-          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Embedded & Controls", "Diagnostics & Validation"],
-          shortSummary:
-            "Proof-of-concept X-ray detector PCB and STM32 firmware converting radiation exposure into redundant binary detection and calibrated intensity feedback.",
-          tags: ["Cadence Allegro", "STM32 NUCLEO-F401RE", "BPW34 + TIA", "Comparator", "UART Calibration"],
-          cover: { src: "", svgType: "xray", label: "X-Ray Detector AFE & STM32" },
-          goal:
-            "Develop a proof-of-concept X-ray detection system capable of detecting radiation exposure and estimating relative intensity from a high-level functional requirement.",
-          signalChain:
-            "X-rays → Scintillator → BPW34 Photodiode → TIA → STM32 ADC / Comparator → Detection + Estimated Intensity",
-          problemStatement:
-            "Surgical imaging systems command X-ray generation via high voltage (kVp) and tube current (mA), but direct processor-level confirmation that X-rays were actually generated is valuable for reliability monitoring and diagnostics. The goal was to build a detector board that confirms X-ray presence and estimates relative intensity for system-level feedback.",
-          responsibilities: [
-            "Evaluated direct sensor approaches versus scintillator-based optical X-ray detection.",
-            "Selected core components: scintillator, BPW34 photodiode, OPA320 transimpedance amplifier (TIA), OPA333 reference, LM393 comparator, feedback network, and STM32 interface.",
-            "Captured schematic in Cadence Allegro and prototyped the analog front end through breadboard and perfboard enclosure iterations.",
-            "Developed STM32CubeIDE firmware on a NUCLEO-F401RE for ADC sampling, baseline calibration, threshold detection, software hysteresis, and UART PuTTY logging to Excel.",
-            "Implemented redundant detection paths combining a fast hardware comparator with software ADC hysteresis.",
-            "Collected multi-condition validation data across kVp/mA settings against a reference dose meter and built a kVp-corrected intensity calibration."
-          ],
-          architecture:
-            "X-rays strike the scintillator to produce visible light, which the BPW34 photodiode converts into a micro-current. The OPA320 TIA converts that current into an ADC-readable voltage. The STM32 computes diff = baseline − ADC_filtered for intensity estimation and software hysteresis, while the LM393 hardware comparator provides a parallel fast binary trigger.",
-          tradeoffs: [
-            "Higher TIA feedback resistance improved sensitivity but increased noise, drift, instability, and saturation risk; feedback capacitance was tuned for stability.",
-            "Hardware comparator detection performed best when signal margin stayed cleanly above the noise floor.",
-            "Software hysteresis (requiring multiple consecutive samples above trigger or below release thresholds) eliminated false triggers on weaker or noisier exposures.",
-            "Because the photodiode measures scintillator light rather than photon energy directly, absolute dose calibration depended on kVp and required an entered kVp correction factor."
-          ],
-          deliverables: [
-            { src: "", svgType: "xray", title: "Cadence Allegro X-Ray Detector Schematic", caption: "OPA333 reference, OPA320 TIA, BPW34 photodiode, LM393 comparator, and power filtering." },
-            { src: "", svgType: "pcb", title: "Perfboard Prototype in Enclosure", caption: "Hand-soldered perfboard analog front end mounted inside a shielded test enclosure." },
-            { src: "", svgType: "mcu", title: "NUCLEO-F401RE STM32 Data Acquisition", caption: "STM32CubeIDE sampling, baseline calibration, dual-path detection, and UART streaming." },
-            { src: "", svgType: "flow", title: "5-Stage Firmware Flow & PuTTY UART Log", caption: "Calibration → ADC Sample → Diff → Comparator/Hysteresis → UART Excel log (100 kVp / 8.0 mA)." }
-          ],
-          results: [
-            "Successfully detected X-ray events using both hardware comparator thresholding and ADC-based software hysteresis.",
-            "Demonstrated strong correlation between ADC diff = baseline − ADC and X-ray exposure intensity.",
-            "Validated a calibrated test at 100 kVp / 8 mA where the external reference meter measured 38.74 µGy and the firmware estimated ~39.0 µGy.",
-            "Characterized the single-ADC limitation: separating beam intensity from beam energy requires entered kVp data or a second detector channel."
-          ],
-          takeaway:
-            "Converted an invisible X-ray event into measurable, logged electrical feedback that can be interpreted for surgical imaging diagnostics and reliability monitoring."
-        },
         {
           id: "neurosine-brain-stimulator",
           title: "Portable Neural Brain Stimulator (NeuroSine)",
@@ -860,6 +812,95 @@
           ],
           takeaway:
             "Demonstrates advanced analog simulation, critical medical-device safety circuit design, and end-to-end modular multi-board KiCad PCB engineering."
+        },
+        {
+          id: "isolated-sab-converter",
+          title: "Isolated Single-Active-Bridge DC–DC Converter",
+          context: "Fall 2026 • UW–Madison ECE 512",
+          featured: false,
+          statusBadge: "Power Electronics",
+          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Embedded & Controls", "Diagnostics & Validation"],
+          shortSummary:
+            "Three-week PEGO converter bring-up, from manual phase-shift testing to isolated voltage feedback and Arduino Due PI control.",
+          tags: ["PEGO", "Phase-Shift Control", "AMC1311EVM", "Arduino Due", "Oscilloscope"],
+          cover: { src: "", svgType: "sab", label: "Isolated SAB Converter & Feedback" },
+          goal:
+            "Build and test an isolated single-active-bridge DC–DC converter with closed-loop output-voltage feedback using the existing PEGO architecture.",
+          signalChain:
+            "DC Input → Phase-Shifted Full Bridge → Isolation Transformer → Rectifier & Filter → DC Output / Load → AMC1311EVM → Arduino Due PI → Phase Command",
+          problemStatement:
+            "After a semester of building converters with PEGO, my lab partner and I had three weeks to choose a converter topology, layer on an interesting improvement, and make it work reliably in hardware. The challenge was to connect an isolated power stage, voltage sensing, and digital control while checking the hardware step by step.",
+          responsibilities: [
+            "Worked with lab partner Trinity Thorstad to build and bring up the converter on the existing PEGO architecture.",
+            "Tested the full-bridge power stage using manual phase-shift control before integrating closed-loop feedback.",
+            "Integrated AMC1311EVM isolated voltage feedback with an Arduino Due digital PI controller that adjusts bridge phase shift.",
+            "Used an oscilloscope to examine MOSFET switching signals and bridge-leg phase shift, then evaluated reference-voltage and load changes."
+          ],
+          architecture:
+            "The switched full bridge drives an isolation transformer; a rectifier and filter produce the DC output. The AMC1311EVM provides isolated output-voltage feedback to the Arduino Due, whose digital PI controller adjusts the bridge phase command against a voltage reference.",
+          tradeoffs: [
+            "Manual phase-shift testing separated power-stage bring-up from the added complexity of a closed feedback loop.",
+            "Isolated sensing required careful attention to signal scaling and calibration before the controller could interpret the output voltage.",
+            "Oscilloscope checks and reference/load tests helped examine switching behavior and the integrated system response."
+          ],
+          deliverables: [
+            { src: "", svgType: "sab", title: "Converter & Feedback Architecture", caption: "Conceptual system diagram; not a measured waveform or a detailed schematic." }
+          ],
+          results: [
+            "Brought the converter up on the existing PEGO architecture within three weeks.",
+            "Tested the power stage with manual phase shift and integrated isolated voltage feedback with Arduino Due PI control.",
+            "Examined switching waveforms and evaluated system response to reference-voltage and load changes; numerical performance is not reported here."
+          ],
+          takeaway:
+            "Connected power electronics and digital control through staged hardware bring-up, isolated sensing, and oscilloscope-based troubleshooting."
+        },
+        {
+          id: "xray-detection-feedback",
+          title: "X-Ray Detection Feedback System",
+          context: "Summer 2026 • GE HealthCare (Salt Lake City, UT)",
+          featured: true,
+          statusBadge: "Featured",
+          categories: ["Hardware & PCB", "Analog / Mixed-Signal", "Embedded & Controls", "Diagnostics & Validation"],
+          shortSummary:
+            "Proof-of-concept X-ray detector PCB and STM32 firmware converting radiation exposure into redundant binary detection and calibrated intensity feedback.",
+          tags: ["Cadence Allegro", "STM32 NUCLEO-F401RE", "BPW34 + TIA", "Comparator", "UART Calibration"],
+          cover: { src: "", svgType: "xray", label: "X-Ray Detector AFE & STM32" },
+          goal:
+            "Develop a proof-of-concept X-ray detection system capable of detecting radiation exposure and estimating relative intensity from a high-level functional requirement.",
+          signalChain:
+            "X-rays → Scintillator → BPW34 Photodiode → TIA → STM32 ADC / Comparator → Detection + Estimated Intensity",
+          problemStatement:
+            "Surgical imaging systems command X-ray generation via high voltage (kVp) and tube current (mA), but direct processor-level confirmation that X-rays were actually generated is valuable for reliability monitoring and diagnostics. The goal was to build a detector board that confirms X-ray presence and estimates relative intensity for system-level feedback.",
+          responsibilities: [
+            "Evaluated direct sensor approaches versus scintillator-based optical X-ray detection.",
+            "Selected core components: scintillator, BPW34 photodiode, OPA320 transimpedance amplifier (TIA), OPA333 reference, LM393 comparator, feedback network, and STM32 interface.",
+            "Captured schematic in Cadence Allegro and prototyped the analog front end through breadboard and perfboard enclosure iterations.",
+            "Developed STM32CubeIDE firmware on a NUCLEO-F401RE for ADC sampling, baseline calibration, threshold detection, software hysteresis, and UART PuTTY logging to Excel.",
+            "Implemented redundant detection paths combining a fast hardware comparator with software ADC hysteresis.",
+            "Collected multi-condition validation data across kVp/mA settings against a reference dose meter and built a kVp-corrected intensity calibration."
+          ],
+          architecture:
+            "X-rays strike the scintillator to produce visible light, which the BPW34 photodiode converts into a micro-current. The OPA320 TIA converts that current into an ADC-readable voltage. The STM32 computes diff = baseline − ADC_filtered for intensity estimation and software hysteresis, while the LM393 hardware comparator provides a parallel fast binary trigger.",
+          tradeoffs: [
+            "Higher TIA feedback resistance improved sensitivity but increased noise, drift, instability, and saturation risk; feedback capacitance was tuned for stability.",
+            "Hardware comparator detection performed best when signal margin stayed cleanly above the noise floor.",
+            "Software hysteresis (requiring multiple consecutive samples above trigger or below release thresholds) eliminated false triggers on weaker or noisier exposures.",
+            "Because the photodiode measures scintillator light rather than photon energy directly, absolute dose calibration depended on kVp and required an entered kVp correction factor."
+          ],
+          deliverables: [
+            { src: "", svgType: "xray", title: "Cadence Allegro X-Ray Detector Schematic", caption: "OPA333 reference, OPA320 TIA, BPW34 photodiode, LM393 comparator, and power filtering." },
+            { src: "", svgType: "pcb", title: "Perfboard Prototype in Enclosure", caption: "Hand-soldered perfboard analog front end mounted inside a shielded test enclosure." },
+            { src: "", svgType: "mcu", title: "NUCLEO-F401RE STM32 Data Acquisition", caption: "STM32CubeIDE sampling, baseline calibration, dual-path detection, and UART streaming." },
+            { src: "", svgType: "flow", title: "5-Stage Firmware Flow & PuTTY UART Log", caption: "Calibration → ADC Sample → Diff → Comparator/Hysteresis → UART Excel log (100 kVp / 8.0 mA)." }
+          ],
+          results: [
+            "Successfully detected X-ray events using both hardware comparator thresholding and ADC-based software hysteresis.",
+            "Demonstrated strong correlation between ADC diff = baseline − ADC and X-ray exposure intensity.",
+            "Validated a calibrated test at 100 kVp / 8 mA where the external reference meter measured 38.74 µGy and the firmware estimated ~39.0 µGy.",
+            "Characterized the single-ADC limitation: separating beam intensity from beam energy requires entered kVp data or a second detector channel."
+          ],
+          takeaway:
+            "Converted an invisible X-ray event into measurable, logged electrical feedback that can be interpreted for surgical imaging diagnostics and reliability monitoring."
         },
         {
           id: "golem-diagnostic-board",
@@ -1390,6 +1431,27 @@
       let art = "";
 
       switch (type) {
+        case "sab":
+          art = `
+            <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
+              <rect x="14" y="60" width="66" height="45" rx="4" />
+              <rect x="100" y="60" width="75" height="45" rx="4" />
+              <rect x="195" y="60" width="79" height="45" rx="4" />
+              <rect x="294" y="60" width="91" height="45" rx="4" />
+              <path d="M80 82 H100 M175 82 H195 M274 82 H294" />
+              <path d="M338 105 V137 H250" stroke="var(--gold-accent)" />
+              <rect x="146" y="122" width="104" height="33" rx="4" stroke="var(--gold-accent)" />
+              <path d="M146 138 H47 V105" stroke="var(--gold-accent)" />
+            </g>
+            <g fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="7.5" opacity="0.9">
+              <text x="23" y="79">PHASE</text><text x="23" y="92">BRIDGE</text>
+              <text x="110" y="79">ISOLATION</text><text x="110" y="92">TRANSFORMER</text>
+              <text x="204" y="79">RECTIFIER</text><text x="204" y="92">+ FILTER</text>
+              <text x="303" y="79">DC OUTPUT</text><text x="303" y="92">+ LOAD</text>
+              <text x="154" y="136">AMC1311EVM</text><text x="154" y="147">ARDUINO DUE PI</text>
+            </g>`;
+          break;
+
         case "xray":
           art = `
             <g stroke="var(--accent-primary)" stroke-width="1.5" fill="none">
