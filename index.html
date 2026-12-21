@@ -805,8 +805,8 @@
             { src: "", svgType: "howland", title: "Current Pump Design & Simulation", caption: "Conceptual illustration of the Howland current pump; not a measured waveform." },
             { src: "", svgType: "pcb", title: "Motherboard & Daughtercard Layouts", caption: "Conceptual illustration of the modular PCB architecture; not a board render." },
             { src: "Final_Prototype_Neurosine.jpeg", svgType: "scope", title: "Prototype Bench Testing", caption: "Illustrative scope graphic; the current-pump subsystem was examined on a resistive dummy load." },
-            { src: "", svgType: "bom", title: "Final Poster & Demo", caption: "The completed capstone was documented in a final poster and a short prototype demo; illustration only." }
-          ],
+            { src: "ECE455_Capstone_Neurosine_Final_Poster-32x42-1.png", svgType: "bom", title: "Final Poster & Demo", caption: "The completed capstone was documented in a final poster and a short prototype demo; illustration only." },
+            ],
           results: [
             "Completed the ECE 455 capstone with a final poster and prototype demonstration.",
             "Examined the prototype Howland current-pump subsystem on a resistive dummy load using an oscilloscope; this subsystem check does not establish full-system or clinical performance.",
@@ -1936,7 +1936,7 @@
             <p class="mt-3 pt-3 border-t theme-border text-xs font-mono-tech theme-gold-text">${project.ongoingNote}</p>
           ` : ''}
         </div>
-
+        ${project.id === 'neurosine-brain-stimulator' ? '<a href="NeuroSine_demo.mp4" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Watch the NeuroSine demo</a>' : ''}
         ${signalChainHTML}
 
         <!-- 1. Problem Statement -->
